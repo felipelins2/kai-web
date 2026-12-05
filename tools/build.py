@@ -138,6 +138,7 @@ def top(logo):
 </header>'''
 
 
+EXPAND = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>'
 SND = ('<svg class="snd-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>'
        '<svg class="snd-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>')
 PREV = ic('<path d="M15 6l-6 6 6 6"/>', 18)
@@ -151,7 +152,7 @@ GRID = f'''<main class="grid">
 <div class="sec s4" data-draw="chuva">—</div>
 <div class="minis"><div data-draw="periodo">—</div><div data-draw="direcao">—</div><div data-draw="mare">—</div><div data-draw="agua">—</div></div>
 </div></section>
-<section class="card b2" aria-label="Favoritos"><div class="fhd"><h3 class="lbl">Favoritos</h3>{STAR}</div>
+<section class="card b2" aria-label="Favoritos"><div class="fhd"><h3 class="lbl">Favoritos</h3><span class="fact">{STAR}<button type="button" class="sqb" data-mm-open aria-label="Abrir o mini mapa dos favoritos">{EXPAND}</button></span></div>
 <div class="favhead" data-draw="favhead">—</div>
 <ul class="favlist" data-draw="favlist" aria-label="Lista de spots favoritos"></ul></section>
 <section class="card b3" aria-label="Info do spot"><div class="b3hd"><h3 class="lbl">Info do spot</h3><div class="b3links" data-draw="b3links"></div></div>
@@ -181,6 +182,7 @@ STANDALONE = '''<!doctype html>
 <title>Kai-web</title>
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="css/kai-web.css">
+<link rel="stylesheet" href="css/minimapa.css">
 <style>
 :root{--color-fg:#1a1a1a;--color-fg-muted:#55605e}
 @media (prefers-color-scheme:dark){:root{--color-fg:#e9f2f0;--color-fg-muted:#9db0ac}body{background:#0d1214}}
@@ -193,6 +195,7 @@ body{margin:0;background:#eef1f0}
 </div>
 <script src="js/data.js"></script>
 <script src="js/shim.js"></script>
+<script src="js/minimapa.js"></script>
 <script src="js/kai-web.js"></script>
 </body>
 </html>

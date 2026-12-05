@@ -814,4 +814,18 @@
   }
   dash.onData(function () { layout(); start(); });
   applyTheme(); syncPrefs(); layout(); syncSound();
+
+  /* ================= mini mapa dos favoritos (componente isolado: js/minimapa.js) ================= */
+  var mmBtn = $('[data-mm-open]');
+  if (mmBtn) {
+    if (!window.MiniMapa || !EMBED) mmBtn.hidden = true;   /* a prévia do artefato não carrega mapas */
+    else {
+      var mmSpot = function (s) { return { id: s.id, name: s.name, region: s.place, lat: s.lat, lng: s.lon, cam: s.cam || null }; };
+      MiniMapa.init({
+        root: $('#kw'), opener: mmBtn,
+        spots: function () { return dsRows('spots').map(mmSpot); },
+        seed: function () { return dsRows('spots').filter(function (s) { return s.id === P.home; }).map(mmSpot); }
+      });
+    }
+  }
 })();
