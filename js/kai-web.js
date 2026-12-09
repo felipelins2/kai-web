@@ -28,7 +28,8 @@
   /* ================= preferências ================= */
   var DEF = {
     mode: 'light', surf: true, kite: true, cycling: true, trekking: true, home: 'banzai',
-    lang: 'auto', units: 'metric', height: 175, weight: 75, voice: 'apple', rate: 1,
+    lang: 'auto', units: 'metric', height: 175, weight: 75, voice: 'apple|', rate: 1,
+    cred: { google: '', elevenLabs: '', awsKey: '', awsSecret: '', awsRegion: 'us-east-1' },
     theme: 'Branco', scale: null,
     custom: { bg: '#FFFFFF', bars: '#FFFFFF', sel: '#DDEBE8', acc: '#0F6F6B', alert: '#E2502B', font: 'Rubik', grad: false, darkBars: false }
   };
@@ -54,6 +55,7 @@
   };
   var VOICES = { apple: 'Apple', google: 'Google', elevenLabs: 'ElevenLabs', amazon: 'Amazon' };
   var SPORTS = { surf: 'Surf', kite: 'Kite', cycling: 'Cycling', trekking: 'Trekking' };
+  var VCAT = {"google":[["pt-BR-Standard-A","Standard A","pt-BR","f",""],["pt-BR-Standard-B","Standard B","pt-BR","m",""],["pt-BR-Standard-C","Standard C","pt-BR","f",""],["pt-BR-Wavenet-A","WaveNet A","pt-BR","f",""],["pt-BR-Wavenet-B","WaveNet B","pt-BR","m",""],["pt-BR-Wavenet-C","WaveNet C","pt-BR","f",""],["pt-BR-Neural2-A","Neural2 A","pt-BR","f",""],["pt-BR-Neural2-B","Neural2 B","pt-BR","m",""],["pt-PT-Wavenet-A","WaveNet A","pt-PT","f",""],["pt-PT-Wavenet-B","WaveNet B","pt-PT","m",""],["en-US-Standard-C","Standard C","en-US","f",""],["en-US-Standard-D","Standard D","en-US","m",""],["en-US-Wavenet-D","WaveNet D","en-US","m",""],["en-US-Wavenet-F","WaveNet F","en-US","f",""],["en-US-Neural2-F","Neural2 F","en-US","f",""],["en-US-Neural2-J","Neural2 J","en-US","m",""],["en-GB-Wavenet-A","WaveNet A","en-GB","f",""],["en-GB-Wavenet-B","WaveNet B","en-GB","m",""],["es-ES-Wavenet-B","WaveNet B","es-ES","m",""],["es-ES-Wavenet-C","WaveNet C","es-ES","f",""],["es-US-Neural2-A","Neural2 A","es-US","f",""],["es-US-Neural2-B","Neural2 B","es-US","m",""],["fr-FR-Wavenet-A","WaveNet A","fr-FR","f",""],["fr-FR-Wavenet-B","WaveNet B","fr-FR","m",""],["de-DE-Wavenet-A","WaveNet A","de-DE","f",""],["de-DE-Wavenet-B","WaveNet B","de-DE","m",""],["it-IT-Wavenet-A","WaveNet A","it-IT","f",""],["it-IT-Wavenet-C","WaveNet C","it-IT","m",""],["ja-JP-Wavenet-A","WaveNet A","ja-JP","f",""],["ja-JP-Wavenet-C","WaveNet C","ja-JP","m",""]],"elevenLabs":[["21m00Tcm4TlvDq8ikWAM","Rachel","multi","f",""],["EXAVITQu4vr4xnSDxMaL","Sarah","multi","f",""],["FGY2WhTYpPnrIDTdsKH5","Laura","multi","f",""],["XB0fDUnXU5powFXDhCwa","Charlotte","multi","f",""],["Xb7hH8MSUJpSbSDYk0k2","Alice","multi","f",""],["XrExE9yKIg1WjnnlVkGX","Matilda","multi","f",""],["cgSgspJ2msm6clMCkdW9","Jessica","multi","f",""],["pFZP5JQG7iQjIQuC4Bku","Lily","multi","f",""],["AZnzlk1XvdvUeBnXmlld","Domi","multi","f",""],["MF3mGyEYCl7XYWbV9V6O","Elli","multi","f",""],["pNInz6obpgDQGcFmaJgB","Adam","multi","m",""],["ErXwobaYiN019PkySvjV","Antoni","multi","m",""],["TxGEqnHWrfWFTfGW9XjX","Josh","multi","m",""],["VR6AewLTigWG4xSOukaG","Arnold","multi","m",""],["yoZ06aMxZJJ28mfd3POQ","Sam","multi","m",""],["IKne3meq5aSn9XLyUdCD","Charlie","multi","m",""],["JBFqnCBsd6RMkjVDRZzb","George","multi","m",""],["N2lVS1w4EtoT3dr4eOWO","Callum","multi","m",""],["TX3LPaxmHKxFdv7VOQHJ","Liam","multi","m",""],["bIHbv24MWmeRgasZH58o","Will","multi","m",""],["cjVigY5qzO86Huf0OWal","Eric","multi","m",""],["iP95p4xoKVk53GoZ742B","Chris","multi","m",""],["nPczCjzI2devNBz1zQrb","Brian","multi","m",""],["onwK4e9ZLuTAKqWW03F9","Daniel","multi","m",""],["pqHfZKP75CvOlQylNhV4","Bill","multi","m",""]],"amazon":[["Camila","Camila","pt-BR","f","standard"],["Vitoria","Vitória","pt-BR","f","standard"],["Ricardo","Ricardo","pt-BR","m","standard"],["Thiago","Thiago","pt-BR","m","neural"],["Ines","Inês","pt-PT","f","standard"],["Cristiano","Cristiano","pt-PT","m","standard"],["Joanna","Joanna","en-US","f","standard"],["Matthew","Matthew","en-US","m","standard"],["Salli","Salli","en-US","f","standard"],["Joey","Joey","en-US","m","standard"],["Kendra","Kendra","en-US","f","standard"],["Kimberly","Kimberly","en-US","f","standard"],["Ruth","Ruth","en-US","f","neural"],["Stephen","Stephen","en-US","m","neural"],["Amy","Amy","en-GB","f","standard"],["Emma","Emma","en-GB","f","standard"],["Brian","Brian","en-GB","m","standard"],["Arthur","Arthur","en-GB","m","neural"],["Lucia","Lucía","es-ES","f","standard"],["Enrique","Enrique","es-ES","m","standard"],["Sergio","Sergio","es-ES","m","neural"],["Mia","Mía","es-MX","f","standard"],["Andres","Andrés","es-MX","m","neural"],["Lupe","Lupe","es-US","f","standard"],["Pedro","Pedro","es-US","m","neural"],["Lea","Léa","fr-FR","f","standard"],["Remi","Rémi","fr-FR","m","neural"],["Vicki","Vicki","de-DE","f","standard"],["Daniel","Daniel","de-DE","m","neural"],["Bianca","Bianca","it-IT","f","standard"],["Adriano","Adriano","it-IT","m","neural"],["Mizuki","Mizuki","ja-JP","f","standard"],["Takumi","Takumi","ja-JP","m","standard"]]};   /* vozes dos provedores (mesmas do app): [id, nome, idioma, gênero f/m, motor] */
   var TAGS = { surf: 'surf', kite: 'kite', cycling: 'bike', trekking: 'trilha' };
   var P = loadPrefs();
   S.spot = P.home || 'banzai';
@@ -61,7 +63,8 @@
     var p = clone(DEF);
     try {
       var s = localStorage.getItem('kai.prefs');
-      if (s) { var o = JSON.parse(s); for (var k in o) if (k === 'custom') { for (var c in o.custom) p.custom[c] = o.custom[c]; } else p[k] = o[k]; }
+      if (s) { var o = JSON.parse(s); for (var k in o) if (k === 'custom') { for (var c in o.custom) p.custom[c] = o.custom[c]; } else if (k === 'cred') { for (var d in o.cred) p.cred[d] = o.cred[d]; } else p[k] = o[k]; }
+      if (String(p.voice).indexOf('|') < 0) p.voice = p.voice + '|';   /* formato antigo: só o provedor */
     } catch (e) { /* sem armazenamento: usa o padrão */ }
     return p;
   }
@@ -587,34 +590,139 @@
     var on = Object.keys(SPORTS).filter(function (k) { return P[k]; }).map(function (k) { return SPORTS[k]; });
     return on.length === 0 ? 'Nenhum' : on.length > 2 ? on[0] + ', ' + on[1] + ' +' + (on.length - 2) : on.join(' e ');
   }
+  var TRANSLATED = ['pt', 'en', 'es', 'fr', 'de', 'it', 'ja', 'ru', 'sl', 'ur', 'id', 'ar', 'arz', 'zh', 'wuu'];
+  var curLang = function () { return P.lang === 'auto' ? 'pt' : P.lang; };
+  var langName = function (c) { var b = $('[data-lang="' + c + '"] b'); return b ? b.textContent : 'Português (Brasil)'; };
+  var PROV = {
+    apple: { title: 'Apple · vozes do iPhone', short: 'Apple', sub: 'Não precisa de internet' },
+    google: { title: 'Google', short: 'Google', sub: 'Nível gratuito, pede a chave da sua conta' },
+    elevenLabs: { title: 'ElevenLabs', short: 'ElevenLabs', sub: 'Nível gratuito, pede a chave da sua conta' },
+    amazon: { title: 'Amazon', short: 'Amazon', sub: 'Nível gratuito, pede a chave da sua conta' }
+  };
+  var vprov = function () { return String(P.voice).split('|')[0] || 'apple'; };
+  var vid = function () { return String(P.voice).split('|').slice(1).join('|'); };
+  function credOk(p) {
+    var c = P.cred;
+    return p === 'apple' || (p === 'google' && !!c.google) || (p === 'elevenLabs' && !!c.elevenLabs) || (p === 'amazon' && !!c.awsKey && !!c.awsSecret && !!c.awsRegion);
+  }
+  /* vozes do provedor: no dispositivo, as do navegador no idioma do app; nos demais, o catálogo do app */
+  function voicesOf(p) {
+    if (p === 'apple') {
+      var pre = curLang().split('-')[0], out = [{ id: '', name: 'Automática (melhor voz do idioma)', sub: pre }];
+      try {
+        (window.speechSynthesis.getVoices() || []).filter(function (v) { return v.lang.toLowerCase().indexOf(pre) === 0; })
+          .forEach(function (v) { out.push({ id: v.voiceURI, name: v.name, sub: v.lang + (v.localService ? '' : ' · online') }); });
+      } catch (e) { /* sem síntese de voz */ }
+      return out;
+    }
+    var key = p === 'google' ? 'google' : p === 'elevenLabs' ? 'elevenLabs' : 'amazon';
+    return VCAT[key].map(function (r) {
+      return { id: r[0], name: r[1], sub: (r[2] === 'multi' ? 'multilíngue' : r[2]) + ' · ' + (r[3] === 'f' ? 'feminina' : 'masculina') + (r[4] ? ' · ' + r[4] : '') };
+    });
+  }
+  function curVoice() {
+    var list = voicesOf(vprov()); return list.filter(function (v) { return v.id === vid(); })[0] || list[0];
+  }
+  var SAMPLE = 'Oi! Eu sou o kai. Hoje o mar está bom para surfar: ondas de um metro e meio e vento fraco.';
+  var playing = null;
+  function playVoice(id) {
+    try {
+      var ss = window.speechSynthesis;
+      if (playing === id) { ss.cancel(); playing = null; redraw(['voicecur', 'voicelist']); return; }
+      ss.cancel();
+      var u = new SpeechSynthesisUtterance(SAMPLE); u.lang = 'pt-BR'; u.rate = P.rate;
+      if (vprov() === 'apple' && id) { var v = ss.getVoices().filter(function (x) { return x.voiceURI === id; })[0]; if (v) { u.voice = v; u.lang = v.lang; } }
+      u.onend = u.onerror = function () { playing = null; redraw(['voicecur', 'voicelist']); };
+      playing = id; ss.speak(u); redraw(['voicecur', 'voicelist']);
+    } catch (e) { say('Voz indisponível neste navegador.'); }
+  }
+  var playBtn = function (id, label) {
+    var on = playing === id, b = h('button', 'pf-play', h('i', '', on ? '■' : sv('svg', { viewBox: '0 0 24 24', width: 14, height: 14, fill: 'currentColor' }, sv('path', { d: 'M8 5l11 7-11 7z' }))));
+    b.type = 'button'; b.setAttribute('data-play', id); b.setAttribute('aria-label', on ? 'Parar' : 'Tocar amostra'); return b;
+  };
+  var CHK = function () { return sv('svg', { viewBox: '0 0 24 24', width: 17, height: 17, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, sv('path', { d: 'M5 12.5l4.5 4.5L19 7' })); };
+  var CHV = function () { return sv('svg', { viewBox: '0 0 24 24', width: 14, height: 14, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'class': 'chev' }, sv('path', { d: 'M9 6l6 6-6 6' })); };
   dash.draw('prefval', function (el) {
     var k = el.getAttribute('data-pv'), t = '—';
     if (k === 'appearance') t = { light: 'Claro', dark: 'Escuro', system: 'Sistema', custom: 'Custom' }[P.mode];
     else if (k === 'sports') t = sportsText();
-    else if (k === 'language') { var b = P.lang === 'auto' ? null : $('[data-lang="' + P.lang + '"] span'); t = b ? b.textContent : 'Automático'; }
+    else if (k === 'language') t = langName(curLang());
     else if (k === 'units') t = IMP() ? 'Imperial' : 'Métrico';
     else if (k === 'rider') t = IMP() ? f0(P.height / 2.54) + ' in · ' + f0(P.weight * 2.20462) + ' lb' : f0(P.height) + ' cm · ' + f0(P.weight) + ' kg';
-    else if (k === 'voice') t = VOICES[P.voice];
+    else if (k === 'voice') t = PROV[vprov()].short;
     el.replaceChildren(t);
   });
-  dash.draw('ridersym', function (el) { var w = el.getAttribute('data-rs') === 'w'; el.replaceChildren(w ? (IMP() ? 'lb' : 'kg') : (IMP() ? 'in' : 'cm')); });
-  dash.draw('ratev', function (el) { el.replaceChildren(f2(P.rate) + '×'); });
+  dash.draw('modenote', function (el) {
+    el.replaceChildren({ light: 'Branco em todas as telas.', dark: 'Fundo do mar em todas as telas.', system: 'Segue o claro ou escuro do dispositivo.', custom: 'Usa o seu tema personalizado.' }[P.mode]);
+  });
+  dash.draw('langinfo', function (el) {
+    el.replaceChildren(curLang() === 'pt' ? '' : 'Interface em português (tradução em breve)');
+  });
+  dash.draw('riderv', function (el) {
+    var w = el.getAttribute('data-rv') === 'w';
+    el.replaceChildren(w ? (IMP() ? f0(P.weight * 2.20462) + ' lb' : f0(P.weight) + ' kg') : (IMP() ? f0(P.height / 2.54) + ' in' : f0(P.height) + ' cm'));
+  });
+  var kiteFor = function (kn) { return Math.min(17, Math.max(5, Math.round(P.weight * 2.667 * (1 + (P.height - 175) / 175 * 0.2) / kn))); };
+  dash.draw('kitenote', function (el) {
+    el.replaceChildren('Com ' + kiteFor(18) + ' m² a ' + f0(cvS(18)) + ' ' + uS() + ' e ' + kiteFor(25) + ' m² a ' + f0(cvS(25)) + ' ' + uS() + '.');
+  });
   dash.draw('prefmsg', function (el) { el.replaceChildren(S.msg); });
+  dash.draw('voiceprov', function (el) {
+    var rows = Object.keys(PROV).map(function (k) {
+      var b = h('button', 'pf-ch' + (k === vprov() ? ' on' : ''), h('span', 'pf-ct', h('b', '', PROV[k].title), h('small', '', PROV[k].sub)), h('span', 'pf-ck', CHK()));
+      b.type = 'button'; b.setAttribute('data-prov', k); return b;
+    });
+    el.replaceChildren.apply(el, rows);
+  });
+  dash.draw('voicecur', function (el) {
+    var v = curVoice(), go = h('button', 'pf-go', h('span', '', v ? v.name : '—'), CHV());
+    go.type = 'button'; go.setAttribute('data-go-scr', 'voicelist');
+    el.replaceChildren(h('p', 'pf-h', 'Voz'), h('div', 'pf-vcur', playBtn(v ? v.id : '', 'amostra'), go));
+  });
+  dash.draw('voicecred', function (el) {
+    var p = vprov(), out = [];
+    function field(label, key, secure) {
+      var i = h('input', 'pf-cred'); i.type = secure === false ? 'text' : 'password'; i.value = P.cred[key] || ''; i.placeholder = label;
+      i.setAttribute('aria-label', label); i.setAttribute('data-cred', key); i.autocomplete = 'off'; i.spellcheck = false; out.push(i);
+    }
+    var hint = function (t) { out.push(h('p', 'pf-note', t)); };
+    if (p === 'google') { field('Chave de API do Google Cloud', 'google'); hint('Google Cloud Console › APIs e serviços › Credenciais › Chave de API (com a API Text-to-Speech ativada).'); }
+    else if (p === 'elevenLabs') { field('Chave de API da ElevenLabs', 'elevenLabs'); hint('elevenlabs.io › perfil › API Keys.'); }
+    else if (p === 'amazon') {
+      field('Access key ID (AWS)', 'awsKey'); field('Secret access key (AWS)', 'awsSecret'); field('Região (ex.: us-east-1)', 'awsRegion', false);
+      hint('Console da AWS › IAM › usuário com a permissão AmazonPollyReadOnlyAccess › chaves de acesso.');
+    }
+    if (p !== 'apple' && !credOk(p)) out.push(h('p', 'pf-info', 'Sem a chave, o kai usa a voz do dispositivo.'));
+    el.replaceChildren.apply(el, out);
+  });
+  dash.draw('voicelist', function (el) {
+    var q = (($('[data-voiceq]') || {}).value || '').toLowerCase(), list = voicesOf(vprov()), cur = curVoice();
+    var wrap = $('[data-voiceq-wrap]'); if (wrap) wrap.style.display = list.length > 8 ? '' : 'none';
+    var rows = list.filter(function (v) { return !q || v.name.toLowerCase().indexOf(q) >= 0; }).map(function (v) {
+      var b = h('div', 'pf-ch' + (cur && v.id === cur.id ? ' on' : ''), playBtn(v.id),
+        h('button', 'pf-ct pf-vsel', h('b', '', v.name), h('small', '', v.sub)), h('span', 'pf-ck', CHK()));
+      b.querySelector('.pf-vsel').setAttribute('data-vsel', v.id);
+      b.querySelector('.pf-vsel').style.cssText = 'border:0;background:none;text-align:left;color:inherit;padding:0';
+      return b;
+    });
+    el.replaceChildren.apply(el, rows.length ? rows : [h('p', 'pf-note', 'Nenhuma voz encontrada.')]);
+  });
+  dash.draw('themeprev', function (el) {
+    var v = customVars(P.custom, P.scale), st = '--pv-bg:' + v['--bg'] + ';--pv-ink:' + v['--ink'] + ';--pv-ff:' + v['--ff'] + ';--pv-bar:' + v['--bar'] + ';--pv-bd:' + v['--bd'] + ';--pv-sel:' + v['--sel'] + ';--pv-panel:' + v['--panel'] + ';--pv-sec:' + v['--sec'] + ';--pv-acc:' + v['--acc'] + ';--pv-alert:' + v['--alert'];
+    var d = h('div', 'pf-prev', h('div', 'bar', h('b', '', 'kai'), h('i', '', 'Ondulação'), h('em', '', 'Vento')),
+      h('div', 'pn', h('small', '', 'Itacaré · Tiririca'), h('div', '', h('strong', '', '1,8 m'), h('span', '', 'SE · 12 s'), h('u', ''))));
+    d.setAttribute('style', st); d.setAttribute('aria-hidden', 'true'); el.replaceChildren(d);
+  });
   dash.draw('homesel', function (el) {
     var opts = dsRows('spots').map(function (s) { var o = h('option', '', titleOf(s)); o.value = s.id; return o; });
     el.replaceChildren.apply(el, opts); el.value = P.home;
   });
-  D('kitesize', function (el, x) {
-    var kn = x.n.wind_kn;
-    var size = kn > 0 ? Math.min(17, Math.max(5, Math.round(P.weight * 2.667 * (1 + (P.height - 175) / 175 * 0.2) / kn))) : 17;
-    el.replaceChildren('Pipa sugerida para ', val('now', 'wind_kn', f0(cvS(kn)), x.ni), ' ' + uS() + ': ', h('b', '', size + ' m²'));
-  });
 
   /* ================= interação ================= */
-  var DATA_DRAWS = ['wave', 'wind', 'clima', 'chuva', 'periodo', 'direcao', 'mare', 'agua', 'gauge', 'insight', 'hourly', 'days', 'b3links', 'place', 'headline', 'srcnote', 'kitesize'];
+  var DATA_DRAWS = ['wave', 'wind', 'clima', 'chuva', 'periodo', 'direcao', 'mare', 'agua', 'gauge', 'insight', 'hourly', 'days', 'b3links', 'place', 'headline', 'srcnote', 'kitenote'];
   var LIST_DRAWS = ['favhead', 'favlist', 'camlist', 'spotlist', 'searchlist'];
   var SPOT_DRAWS = DATA_DRAWS.concat(LIST_DRAWS, ['cam', 'camname']);
-  var REDRAW_UNITS = ['wave', 'wind', 'clima', 'chuva', 'periodo', 'direcao', 'mare', 'agua', 'gauge', 'insight', 'hourly', 'days', 'headline', 'kitesize', 'prefval', 'ridersym'];
+  var REDRAW_UNITS = ['wave', 'wind', 'clima', 'chuva', 'periodo', 'direcao', 'mare', 'agua', 'gauge', 'insight', 'hourly', 'days', 'headline', 'kitenote', 'prefval', 'riderv'];
   function redraw(names) { names.forEach(function (n) { dash.draw(n); }); }
   function play(names) { ANIM = true; redraw(names); ANIM = false; }
   function setOn(sel, test) {
@@ -628,21 +736,17 @@
     });
   }
   function syncPrefs() {
-    setOn('[data-mode]', function (b) { return b.getAttribute('data-mode') === P.mode; });
+    setOn('[data-mode],[data-modeon]', function (b) { return (b.getAttribute('data-mode') || b.getAttribute('data-modeon')) === P.mode; });
     setOn('[data-sport]', function (b) { return !!P[b.getAttribute('data-sport')]; });
-    setOn('[data-lang]', function (b) { return b.getAttribute('data-lang') === P.lang; });
+    setOn('[data-lang]', function (b) { return b.getAttribute('data-lang') === curLang(); });
     setOn('[data-units]', function (b) { return b.getAttribute('data-units') === P.units; });
-    setOn('[data-voice]', function (b) { return b.getAttribute('data-voice') === P.voice; });
     setOn('[data-theme-id]', function (b) { return P.mode === 'custom' && b.getAttribute('data-theme-id') === P.theme; });
-    $$('[data-theme-id] i').forEach(function (i) { var c = PRESETS[i.parentNode.getAttribute('data-theme-id')]; if (c) i.style.background = c.bg; });
+    $$('[data-theme-id] i').forEach(function (i) { var c = PRESETS[i.parentNode.getAttribute('data-theme-id')]; if (c) i.style.background = 'linear-gradient(135deg,' + c.bg + ',' + mix(c.bg, c.sel, 0.6) + ')'; });
     $$('[data-ck]').forEach(function (i) { i.value = P.custom[i.getAttribute('data-ck')].toLowerCase(); });
     $$('[data-ckb]').forEach(function (i) { i.checked = !!P.custom[i.getAttribute('data-ckb')]; });
     $$('[data-font]').forEach(function (i) { i.value = P.custom.font; });
-    $$('[data-rider="height"]').forEach(function (i) { i.value = IMP() ? f0(P.height / 2.54) : f0(P.height); });
-    $$('[data-rider="weight"]').forEach(function (i) { i.value = IMP() ? f0(P.weight * 2.20462) : f0(P.weight); });
-    $$('[data-rate]').forEach(function (i) { i.value = String(P.rate); });
     $$('[data-home]').forEach(function (i) { if (i.options.length) i.value = P.home; });
-    redraw(['prefval', 'ridersym', 'ratev', 'kitesize', 'prefmsg', 'homesel']);
+    redraw(['prefval', 'riderv', 'kitenote', 'modenote', 'langinfo', 'themeprev', 'voiceprov', 'voicecur', 'voicecred', 'voicelist', 'prefmsg', 'homesel']);
   }
   function commit(rd) { savePrefs(); applyTheme(); syncPrefs(); if (rd) redraw(rd); }
   function closePops(except) {
@@ -652,6 +756,14 @@
   function showScr(pop, name) {
     $$('.pscr', pop).forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-scr') === name); });
     pop.scrollTop = 0;
+  }
+  var fold = function (x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); };
+  function filterLangs(q) {
+    q = fold(q); var shown = 0;
+    $$('[data-lang]').forEach(function (b) { var ok = !q || fold(b.getAttribute('data-find')).indexOf(q) >= 0; b.hidden = !ok; if (ok) shown++; });
+    $$('[data-langlist]').forEach(function (l) { l.hidden = !$$('[data-lang]', l).some(function (b) { return !b.hidden; }); });
+    var oth = $('[data-langother]'); if (oth) oth.hidden = !!q || !$$('[data-lang]', $$('[data-langlist]')[1]).length;
+    var none = $('[data-langnone]'); if (none) none.hidden = shown > 0;
   }
   function say(t) { S.msg = t; redraw(['prefmsg']); }
 
@@ -683,20 +795,18 @@
   function act(a) {
     if (a === 'invite') {
       var txt = 'Conheça o kai: previsão de surf, kite, bike e trekking com agente de IA.';
-      try { navigator.clipboard.writeText(txt).then(function () { say('Convite copiado.'); }, function () { say(txt); }); } catch (e) { say(txt); }
+      var copy = function () { try { navigator.clipboard.writeText(txt).then(function () { say('Convite copiado.'); }, function () { say(txt); }); } catch (e) { say(txt); } };
+      if (navigator.share) navigator.share({ text: txt }).catch(function () { /* cancelado */ }); else copy();
     } else if (a === 'signout') say('Sessão encerrada (demonstração).');
     else if (a === 'delete') $$('[data-confirm]').forEach(function (c) { c.classList.add('show'); });
     else if (a === 'delete-no') $$('[data-confirm]').forEach(function (c) { c.classList.remove('show'); });
     else if (a === 'delete-yes') {
       P = clone(DEF); S.msg = 'Preferências apagadas.';
-      try { localStorage.removeItem('kai.prefs'); } catch (e) { /* ok */ }
+      try { localStorage.removeItem('kai.prefs'); localStorage.removeItem('kai.favs'); } catch (e) { /* ok */ }
+      try { window.speechSynthesis.cancel(); } catch (e) { /* ok */ }
+      if (window.MiniMapa && MiniMapa.reload) MiniMapa.reload();
       $$('[data-confirm]').forEach(function (c) { c.classList.remove('show'); });
       commit(REDRAW_UNITS.concat(LIST_DRAWS, ['prefmsg']));
-    } else if (a === 'voice-test') {
-      try {
-        var u = new SpeechSynthesisUtterance(($('[data-draw="headline"]') || {}).textContent || 'Olá, eu sou o kai.');
-        u.lang = 'pt-BR'; u.rate = P.rate; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-      } catch (e) { say('Voz indisponível neste navegador.'); }
     } else if (a === 'theme-share') {
       var code = JSON.stringify(P.custom);
       try { navigator.clipboard.writeText(code).then(function () { say('Código do tema copiado.'); }, function () { say(code); }); } catch (e) { say(code); }
@@ -741,13 +851,29 @@
     var pp = t.closest('.pop-prefs');
     if (pp) {
       var x;
+      if (t.closest('[data-close-pop]')) { closePops(); return; }
       if ((x = t.closest('[data-go-scr]'))) { showScr(pp, x.getAttribute('data-go-scr')); return; }
-      if (t.closest('[data-back]')) { showScr(pp, 'root'); return; }
+      if ((x = t.closest('[data-back]'))) { showScr(pp, x.getAttribute('data-back') || 'root'); return; }
+      if ((x = t.closest('[data-step]'))) {
+        var sp = x.getAttribute('data-step').split(':'), dl = +sp[1];
+        if (sp[0] === 'height') P.height = Math.min(230, Math.max(100, P.height + dl * (IMP() ? 2.54 : 1)));
+        else P.weight = Math.min(200, Math.max(30, P.weight + dl / (IMP() ? 2.20462 : 1)));
+        savePrefs(); redraw(['prefval', 'riderv', 'kitenote']); return;
+      }
+      if ((x = t.closest('[data-prov]'))) {
+        var np = x.getAttribute('data-prov'), pre = curLang().split('-')[0], vs = voicesOf(np);
+        var pf = np === 'apple' ? null : vs.filter(function (v) { return v.sub.indexOf(pre) === 0; })[0] || vs[0];
+        P.voice = np + '|' + (pf ? pf.id : ''); try { window.speechSynthesis.cancel(); } catch (e) { /* ok */ } playing = null; commit(); return;
+      }
+      if ((x = t.closest('[data-vsel]'))) {
+        P.voice = vprov() + '|' + x.getAttribute('data-vsel'); try { window.speechSynthesis.cancel(); } catch (e) { /* ok */ } playing = null;
+        commit(); showScr(pp, 'voice'); return;
+      }
+      if ((x = t.closest('[data-play]'))) { playVoice(x.getAttribute('data-play')); return; }
       if ((x = t.closest('[data-mode]'))) { P.mode = x.getAttribute('data-mode'); commit(); return; }
       if ((x = t.closest('[data-sport]'))) { var k = x.getAttribute('data-sport'); P[k] = !P[k]; commit(LIST_DRAWS); ensureVisible(); return; }
       if ((x = t.closest('[data-lang]'))) { P.lang = x.getAttribute('data-lang'); commit(); return; }
       if ((x = t.closest('[data-units]'))) { P.units = x.getAttribute('data-units'); commit(REDRAW_UNITS); return; }
-      if ((x = t.closest('[data-voice]'))) { P.voice = x.getAttribute('data-voice'); commit(); return; }
       if ((x = t.closest('[data-theme-id]'))) { var n = x.getAttribute('data-theme-id'); useCustom(PRESETS[n], PRESETS[n].scale, n); commit(); return; }
       if ((x = t.closest('[data-tt]'))) {
         var which = x.getAttribute('data-tt');
@@ -766,12 +892,9 @@
     if (!t.matches) return;
     if (t.matches('.sq')) { S.q = t.value; dash.draw('searchlist'); }
     else if (t.matches('[data-ck]')) { P.custom[t.getAttribute('data-ck')] = t.value.toUpperCase(); P.scale = null; P.theme = ''; P.mode = 'custom'; commit(); }
-    else if (t.matches('[data-rider]')) {
-      var v = parseFloat(t.value); if (!(v > 0)) return;
-      if (t.getAttribute('data-rider') === 'height') P.height = Math.min(230, Math.max(100, IMP() ? v * 2.54 : v));
-      else P.weight = Math.min(200, Math.max(30, IMP() ? v / 2.20462 : v));
-      savePrefs(); redraw(['prefval', 'kitesize']);
-    } else if (t.matches('[data-rate]')) { P.rate = parseFloat(t.value) || 1; savePrefs(); redraw(['ratev']); }
+    else if (t.matches('[data-langq]')) filterLangs(t.value);
+    else if (t.matches('[data-voiceq]')) redraw(['voicelist']);
+    else if (t.matches('[data-cred]')) { P.cred[t.getAttribute('data-cred')] = t.value.trim(); savePrefs(); var iv = $('.pf-info', t.parentNode); if (iv) iv.hidden = true; }
   });
   document.addEventListener('change', function (e) {
     var t = e.target;

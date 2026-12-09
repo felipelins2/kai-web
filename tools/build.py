@@ -36,9 +36,22 @@ def action(act, icon, title, cls=''):
     return f'<button type="button" class="prow act {cls}" data-act="{act}">{ic(icon, 18)}<span class="pr-t">{title}</span></button>'
 
 
+BACKI = ic('<path d="M15 6l-6 6 6 6"/>', 18)
+CHECK = ic('<path d="M5 12.5l4.5 4.5L19 7"/>', 17)
+CHEV = '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+PM = ic('<path d="M5 12h14"/>', 18)
+PP = ic('<path d="M12 5v14M5 12h14"/>', 18)
+TRANSLATED = {'pt', 'en', 'es', 'fr', 'de', 'it', 'ja', 'ru', 'sl', 'ur', 'id', 'ar', 'arz', 'zh', 'wuu'}   # idiomas com interface traduzida no app
 langs = json.load(open(os.path.join(ROOT, 'tools', 'langs.json')))
-lang_rows = '<button type="button" class="pitem" data-lang="auto"><span>Automático</span><small>Segue o dispositivo</small></button>' + ''.join(
-    f'<button type="button" class="pitem" data-lang="{c}"><span>{escape(n)}</span><small>{escape(pt)}</small></button>' for c, n, pt in langs)
+
+
+def lang_row(c, n, pt):
+    return (f'<button type="button" class="pf-ch" data-lang="{c}" data-find="{escape((n + " " + pt).lower())}"><span class="pf-ct"><b>{escape(n)}</b><small>{escape(pt)}</small></span>'
+            f'<span class="pf-ck">{CHECK}</span></button>')
+
+
+lang_a = ''.join(lang_row(*l) for l in langs if l[0] in TRANSLATED)
+lang_b = ''.join(lang_row(*l) for l in langs if l[0] not in TRANSLATED)
 
 presets = {
     'Cor única': ['Mar profundo', 'Grafite', 'Noite', 'Espuma', 'Branco', 'Areia'],
@@ -46,76 +59,131 @@ presets = {
     'Divertidos': ['Pôr do sol', 'Recife', 'Lagoa', 'Kite'],
 }
 preset_html = ''.join(
-    f'<p class="pgt">{g}</p><div class="swatches">' + ''.join(f'<button type="button" class="sw-chip" data-theme-id="{escape(n)}"><i></i><span>{escape(n)}</span></button>' for n in names) + '</div>'
+    f'<p class="pf-h">{g}</p><div class="pf-grid2">' + ''.join(
+        f'<button type="button" class="pf-sw" data-theme-id="{escape(n)}"><i></i><span>{escape(n)}</span></button>' for n in names) + '</div>'
     for g, names in presets.items())
 
+I_SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+I_MOON = '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>'
+I_PHONE = '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'
+I_PENCIL = '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'
+I_WAVES = '<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>'
+I_WIND = '<path d="M3 8h10a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/>'
+I_BIKE = '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8H8"/>'
+I_HIKE = '<circle cx="13" cy="4.5" r="1.8"/><path d="M11 9l-2 5 3 2 1 5M11 9l4 2 2 3M9 14l-3 6M18 8v13"/>'
+I_SHARE = '<path d="M14 4l7 7-7 7M21 11H8a5 5 0 00-5 5v3"/>'
+I_SHARE2 = '<path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/>'
+I_IMPORT = '<path d="M12 15V3M8 11l4 4 4-4M5 12v8h14v-8"/>'
+I_SPARK = '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'
+PLAY = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'
+
+
+def back(label='Preferências', to='root'):
+    return f'<button type="button" class="pf-back" data-back="{to}">{BACKI}<span>{label}</span></button>'
+
+
+def prow(scr, icon, title, pv):
+    return (f'<button type="button" class="pf-row" data-go-scr="{scr}">{ic(icon, 20)}<span class="pf-rt">{title}</span>'
+            f'<em class="pf-rv" data-draw="prefval" data-pv="{pv}">—</em>{CHEV}</button>')
+
+
+def pact(act, icon, title, cls=''):
+    return f'<button type="button" class="pf-row pf-act {cls}" data-act="{act}">{ic(icon, 20)}<span class="pf-rt">{title}</span></button>'
+
+
+def tile(attr, icon, title, extra=''):
+    return f'<button type="button" class="pf-tile" {attr}{extra}>{ic(icon, 24)}<span class="pf-ck">{CHECK}</span><b>{title}</b></button>'
+
+
+
 PREFS = f'''<div class="pop pop-prefs" data-pop-for="prefs">
-<div class="pscr on" data-scr="root"><p class="pt">Preferências</p>
-<div class="pgroup">
-{row('appearance','<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>','Aparência','appearance')}
-{row('sports','<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>','Esportes','sports')}
-{row('language','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','Idioma','language')}
-{row('units','<path d="M4 17L17 4l3 3L7 20zM8 13l2 2M11 10l2 2M14 7l2 2"/>','Unidades','units')}
-</div><div class="pgroup">
-{row('rider','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>','Seu perfil','rider')}
-{row('voice','<path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/>','Voz do kai','voice')}
-</div><div class="pgroup">
-{action('invite','<path d="M14 4l7 7-7 7M21 11H8a5 5 0 00-5 5v3"/>','Convidar amigos para o kai','teal')}
-{action('signout','<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>','Sair')}
-{action('delete','<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>','Apagar minha conta','alert')}
-<div class="confirm" data-confirm><p>Isso limpa todas as preferências deste navegador.</p><button type="button" class="pbtn alert" data-act="delete-yes">Apagar agora</button><button type="button" class="pbtn" data-act="delete-no">Cancelar</button></div>
-</div><p class="pn" data-draw="prefmsg"></p></div>
+<div class="pscr on" data-scr="root">
+<div class="pf-head"><h2 class="pf-t">Preferências</h2><button type="button" class="pf-x" data-close-pop aria-label="Fechar">{ic('<path d="M6 6l12 12M18 6L6 18"/>', 18)}</button></div>
+<div class="pf-acct"><img src="@@LOGO@@" alt="" width="52" height="52"><div><b>kai</b><span>Premium</span></div></div>
+<div class="pf-group">
+{prow('appearance', I_PENCIL, 'Aparência', 'appearance')}
+{prow('sports', I_WAVES, 'Esportes', 'sports')}
+{prow('language', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', 'Idioma', 'language')}
+{prow('units', '<path d="M4 17L17 4l3 3L7 20zM8 13l2 2M11 10l2 2M14 7l2 2"/>', 'Unidades', 'units')}
+</div><div class="pf-group">
+{prow('rider', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', 'Seu perfil · pipa', 'rider')}
+{prow('voice', '<path d="M4 12v0M8 8v8M12 4v16M16 8v8M20 12v0"/>', 'Voz do kai', 'voice')}
+</div><div class="pf-group">
+{pact('invite', I_SHARE, 'Convidar amigos para o kai', 'teal')}
+{pact('signout', '<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>', 'Sair')}
+{pact('delete', '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', 'Apagar minha conta', 'alert')}
+<div class="pf-confirm" data-confirm role="alertdialog" aria-label="Apagar a conta deste aparelho?"><b>Apagar a conta deste aparelho?</b><p>Seus spots, preferências e chaves de voz neste aparelho serão apagados. Isso não pode ser desfeito.</p><div><button type="button" class="pf-btn alert" data-act="delete-yes">Apagar</button><button type="button" class="pf-btn" data-act="delete-no">Cancelar</button></div></div>
+</div>
+<p class="pf-note">As alterações valem na hora e ficam salvas ao fechar.</p><p class="pf-note" data-draw="prefmsg"></p>
+<div class="pf-save"><button type="button" class="pf-savebtn" data-close-pop>Salvar</button></div>
+</div>
 
-<div class="pscr" data-scr="appearance">{BACK}<p class="pt">Aparência</p><p class="pgt">Modo de cor</p>
-<div class="ptiles">
-<button type="button" class="ptile" data-mode="light">Claro</button><button type="button" class="ptile" data-mode="dark">Escuro</button>
-<button type="button" class="ptile" data-mode="system">Sistema</button><button type="button" class="ptile" data-mode="custom">Custom</button></div>
-<button type="button" class="prow" data-go-scr="theme"><span class="pr-t">Tema personalizado</span>{CHEV}</button>
-<p class="pn">Só o modo Custom aceita temas, cores, fonte, degradê e barras escuras.</p></div>
+<div class="pscr" data-scr="appearance">{back()}<h2 class="pf-t">Aparência</h2>
+<p class="pf-h">Modo de cor</p><p class="pf-sub">Escolha se o kai fica claro, escuro, segue o dispositivo ou usa o seu tema.</p>
+<div class="pf-grid2">
+{tile('data-mode="light"', I_SUN, 'Claro')}{tile('data-mode="dark"', I_MOON, 'Escuro')}
+{tile('data-mode="system"', I_PHONE, 'Sistema')}{tile('data-go-scr="theme" data-modeon="custom"', I_PENCIL, 'Custom')}
+</div><p class="pf-note" data-draw="modenote"></p></div>
 
-<div class="pscr" data-scr="theme">{BACK}<p class="pt">Tema personalizado</p>
-<div class="seg wide" role="group" aria-label="Abas do tema"><button type="button" class="on" data-tt="presets" aria-pressed="true">Temas do kai</button><button type="button" data-tt="mine" aria-pressed="false">Tema personalizado</button></div>
+<div class="pscr" data-scr="theme">{back('Aparência', 'appearance')}<h2 class="pf-t">Tema personalizado</h2>
+<p class="pf-sub">Começa com as cores que você usa agora. Ao mudar algo, o kai passa para o modo Custom.</p>
+<div class="pf-tabs" role="tablist"><button type="button" class="on" role="tab" data-tt="presets" aria-pressed="true">Temas do kai</button><button type="button" role="tab" data-tt="mine" aria-pressed="false">Tema personalizado</button></div>
 <div class="tpane on" data-tp="presets">{preset_html}</div>
 <div class="tpane" data-tp="mine">
-<div class="chips"><button type="button" class="pill" data-act="theme-share">Compartilhar</button><button type="button" class="pill" data-act="theme-import-open">Importar</button><button type="button" class="pill" data-act="theme-random">Surpreenda-me</button></div>
-<div class="import" data-import><textarea class="ta" rows="3" aria-label="Código do tema" placeholder="Cole aqui o código do tema"></textarea><button type="button" class="pbtn" data-act="theme-import">Aplicar tema</button></div>
-<div class="colors">
-<label>Fundo<input type="color" data-ck="bg" value="#ffffff"></label><label>Barras<input type="color" data-ck="bars" value="#ffffff"></label>
-<label>Selecionados<input type="color" data-ck="sel" value="#ddebe8"></label><label>Destaque<input type="color" data-ck="acc" value="#0f6f6b"></label>
-<label>Alertas<input type="color" data-ck="alert" value="#e2502b"></label></div>
-<label class="frow">Fonte<select class="sel" data-font aria-label="Fonte"><option value="Rubik">Rubik</option><option value="sf">San Francisco</option><option value="Atkinson">Atkinson Hyperlegible</option><option value="Nunito">Nunito</option></select></label>
-<label class="frow">Degradê no fundo<input type="checkbox" data-ckb="grad"></label>
-<label class="frow">Barras escuras<input type="checkbox" data-ckb="darkBars"></label>
-<p class="pn" data-draw="prefmsg"></p></div></div>
+<div class="pf-acts"><button type="button" class="pf-ab" data-act="theme-share">{ic(I_SHARE2, 20)}<span>Compartilhar</span></button><button type="button" class="pf-ab" data-act="theme-import-open">{ic(I_IMPORT, 20)}<span>Importar</span></button><button type="button" class="pf-ab" data-act="theme-random">{ic(I_SPARK, 20)}<span>Surpreenda-me</span></button></div>
+<div class="import" data-import><textarea class="pf-ta" rows="3" aria-label="Código do tema" placeholder="Cole aqui o código do tema"></textarea><button type="button" class="pf-btn" data-act="theme-import">Aplicar tema</button></div>
+<div class="pf-group">
+<label class="pf-fr">Fundo<input type="color" data-ck="bg" value="#ffffff"></label><label class="pf-fr">Barras<input type="color" data-ck="bars" value="#ffffff"></label>
+<label class="pf-fr">Selecionados<input type="color" data-ck="sel" value="#ddebe8"></label><label class="pf-fr">Destaque<input type="color" data-ck="acc" value="#0f6f6b"></label>
+<label class="pf-fr">Alertas<input type="color" data-ck="alert" value="#e2502b"></label></div>
+<div class="pf-group">
+<label class="pf-fr">Fonte<select class="pf-sel" data-font aria-label="Fonte"><option value="Rubik">Rubik</option><option value="sf">San Francisco</option><option value="Atkinson">Atkinson Hyperlegible</option><option value="Nunito">Nunito</option></select></label>
+<label class="pf-fr">Degradê no fundo<input class="pf-switch" type="checkbox" role="switch" data-ckb="grad"></label>
+<label class="pf-fr">Barras escuras<input class="pf-switch" type="checkbox" role="switch" data-ckb="darkBars"></label></div>
+</div>
+<p class="pf-h">Prévia</p><div data-draw="themeprev"></div>
+<p class="pf-note" data-draw="prefmsg"></p></div>
 
-<div class="pscr" data-scr="sports">{BACK}<p class="pt">Esportes</p>
-<div class="ptiles"><button type="button" class="ptile" data-sport="surf">Surf</button><button type="button" class="ptile" data-sport="kite">Kite</button>
-<button type="button" class="ptile" data-sport="cycling">Cycling</button><button type="button" class="ptile" data-sport="trekking">Trekking</button></div>
-<p class="pn">Só os esportes ligados aparecem em Favoritos, nas câmeras e na busca. Cycling e Trekking usam a previsão do tempo (sem ondas nem maré).</p></div>
+<div class="pscr" data-scr="sports">{back()}<h2 class="pf-t">Esportes</h2>
+<div class="pf-grid2">
+{tile('data-sport="surf"', I_WAVES, 'Surf')}{tile('data-sport="kite"', I_WIND, 'Kite')}
+{tile('data-sport="cycling"', I_BIKE, 'Cycling')}{tile('data-sport="trekking"', I_HIKE, 'Trekking')}
+</div><p class="pf-note">Alertas e comparação de spots seguem os esportes ligados. Cycling e Trekking usam a previsão do tempo, sem ondas nem maré.</p></div>
 
-<div class="pscr" data-scr="language">{BACK}<p class="pt">Idioma</p><div class="plistbox">{lang_rows}</div>
-<p class="pn">Aqui só o português está traduzido; o app traz os 12 idiomas da interface.</p></div>
+<div class="pscr" data-scr="language">{back()}<h2 class="pf-t">Idioma</h2>
+<label class="pf-search">{ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', 18)}<input type="search" data-langq placeholder="Buscar idioma" autocomplete="off" spellcheck="false" aria-label="Buscar idioma"></label>
+<p class="pf-info" data-draw="langinfo"></p>
+<div class="pf-list" data-langlist>{lang_a}</div>
+<p class="pf-h" data-langother>Outros idiomas</p>
+<div class="pf-list" data-langlist>{lang_b}</div>
+<p class="pf-note" data-langnone hidden>Nenhum idioma encontrado.</p></div>
 
-<div class="pscr" data-scr="units">{BACK}<p class="pt">Unidades</p>
-<button type="button" class="pitem big" data-units="metric"><span>Métrico</span><small>m · nós · °C · mm · km · kg</small></button>
-<button type="button" class="pitem big" data-units="imperial"><span>Imperial</span><small>ft · mph · °F · in · mi · lb</small></button></div>
+<div class="pscr" data-scr="units">{back()}<h2 class="pf-t">Unidades</h2>
+<div class="pf-group">
+<button type="button" class="pf-ch" data-units="metric"><span class="pf-ct"><b>Métrico</b><small>Metros, nós, °C, milímetros</small></span><span class="pf-ck">{CHECK}</span></button>
+<button type="button" class="pf-ch" data-units="imperial"><span class="pf-ct"><b>Imperial</b><small>Pés, mph, °F, polegadas</small></span><span class="pf-ck">{CHECK}</span></button></div>
+<p class="pf-note">O kai responde nas unidades escolhidas.</p></div>
 
-<div class="pscr" data-scr="rider">{BACK}<p class="pt">Seu perfil</p>
-<label class="frow">Spot preferido <select class="sel" data-home data-draw="homesel" aria-label="Spot preferido"></select></label>
-<label class="frow">Altura <span class="num"><input type="number" data-rider="height" min="1" step="1" aria-label="Altura"><span data-draw="ridersym" data-rs="h">—</span></span></label>
-<label class="frow">Peso <span class="num"><input type="number" data-rider="weight" min="1" step="1" aria-label="Peso"><span data-draw="ridersym" data-rs="w">—</span></span></label>
-<p class="kite" data-draw="kitesize">—</p>
-<p class="pn">O spot preferido é o primeiro a carregar quando você entra e fica marcado em Favoritos. Pipa: peso × 2,67 ÷ nós, com pequeno ajuste pela altura (5 a 17 m²).</p><p class="pn" data-draw="prefmsg"></p></div>
+<div class="pscr" data-scr="rider">{back()}<h2 class="pf-t">Seu perfil</h2><p class="pf-sub">Usado para calcular o tamanho da pipa.</p>
+<div class="pf-grid2">
+<div class="pf-step"><span>Altura</span><div><button type="button" data-step="height:-1" aria-label="Diminuir altura">{PM}</button><b data-draw="riderv" data-rv="h">—</b><button type="button" data-step="height:1" aria-label="Aumentar altura">{PP}</button></div></div>
+<div class="pf-step"><span>Peso</span><div><button type="button" data-step="weight:-1" aria-label="Diminuir peso">{PM}</button><b data-draw="riderv" data-rv="w">—</b><button type="button" data-step="weight:1" aria-label="Aumentar peso">{PP}</button></div></div>
+</div>
+<p class="pf-note" data-draw="kitenote">—</p>
+<p class="pf-h">Spot preferido</p>
+<label class="pf-fr pf-box">Carrega primeiro<select class="pf-sel" data-home data-draw="homesel" aria-label="Spot preferido"></select></label>
+<p class="pf-note">O spot preferido é o primeiro a carregar quando você entra e fica marcado em Favoritos.</p><p class="pf-note" data-draw="prefmsg"></p></div>
 
-<div class="pscr" data-scr="voice">{BACK}<p class="pt">Voz do kai</p>
-<p class="pn">Lê as condições e as respostas da conversa.</p>
-<button type="button" class="pitem big" data-voice="apple"><span>Apple · vozes do iPhone</span><small>Sem internet e sem conta</small></button>
-<button type="button" class="pitem big" data-voice="google"><span>Google Cloud Text-to-Speech</span><small>Grátis até 4 milhões de caracteres/mês (Standard)</small></button>
-<button type="button" class="pitem big" data-voice="elevenLabs"><span>ElevenLabs</span><small>Plano Free: 10 mil caracteres/mês</small></button>
-<button type="button" class="pitem big" data-voice="amazon"><span>Amazon Polly</span><small>Nível gratuito: 5 milhões de caracteres/mês no 1º ano</small></button>
-<label class="frow">Velocidade <input type="range" min="0.8" max="1.5" step="0.05" data-rate aria-label="Velocidade da voz"><span class="num2" data-draw="ratev">—</span></label>
-<button type="button" class="pbtn" data-act="voice-test">Testar voz</button>
-<p class="pn">Os serviços de nuvem pedem a chave da sua conta, configurada no app.</p><p class="pn" data-draw="prefmsg"></p></div>
+<div class="pscr" data-scr="voice">{back()}<h2 class="pf-t">Voz do kai</h2><p class="pf-sub">Lê as condições (botão de voz) e as respostas da conversa.</p>
+<p class="pf-h">Provedor</p>
+<div class="pf-group" data-draw="voiceprov"></div>
+<div data-draw="voicecur"></div>
+<div data-draw="voicecred"></div>
+<p class="pf-note">As vozes do dispositivo não precisam de internet; Google, ElevenLabs e Amazon têm nível gratuito e pedem a chave da sua conta.</p></div>
+
+<div class="pscr" data-scr="voicelist">{back('Voz do kai', 'voice')}<h2 class="pf-t">Voz</h2>
+<label class="pf-search" data-voiceq-wrap>{ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', 18)}<input type="search" data-voiceq placeholder="Buscar voz" autocomplete="off" aria-label="Buscar voz"></label>
+<div class="pf-list" data-draw="voicelist"></div></div>
 </div>'''
 
 
@@ -134,7 +202,7 @@ def top(logo):
 <div class="pop" data-pop-for="spots"><p class="pt">Meus spots</p><ul class="plist" data-draw="spotlist"></ul></div>
 <div class="pop" data-pop-for="more"><p class="pt">Mais</p><button type="button" class="pbtn">Compartilhar previsão</button><button type="button" class="pbtn">Ouvir previsão</button></div>
 <div class="pop" data-pop-for="search"><p class="pt">Busca</p><input class="sq" type="search" placeholder="Buscar praia" aria-label="Buscar praia"><ul class="plist" data-draw="searchlist"></ul></div>
-{PREFS}
+{PREFS.replace('@@LOGO@@', logo)}
 </header>'''
 
 

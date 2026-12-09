@@ -285,5 +285,10 @@
     try { new MutationObserver(themeMap).observe(O.root, { attributes: true, attributeFilter: ['class', 'style'] }); } catch (e) { /* ok */ }
     renderList(); renderCard();
   }
-  window.MiniMapa = { init: init, open: open, close: close, favorites: function () { return favs.slice(); } };
+  function reload() {   /* os favoritos foram apagados fora do painel (Apagar minha conta) */
+    favs = O.store.load() || (O.seed ? O.seed() : []) || []; current = null;
+    if (favs.length) O.store.save(favs);
+    renderCard(); renderList();
+  }
+  window.MiniMapa = { init: init, open: open, close: close, reload: reload, favorites: function () { return favs.slice(); } };
 })();
