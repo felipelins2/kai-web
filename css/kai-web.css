@@ -391,3 +391,6 @@ a.glass:hover{background:rgba(4,34,41,.75)}
 /* aparência Sistema: azul (Claro e Escuro seguem o tema do app) */
 .v.sys{--acc:#1D5FC4;--bg:linear-gradient(180deg,#F4F8FF,#E6EFFC);--panel:#E6EFFB;--control:#E6EFFB;--sel:rgba(29,95,196,.14);--bd:rgba(14,40,90,.13);--bar:rgba(246,250,255,.88);--pop:#F8FBFF}
 .v.sys.t-dark{--acc:#8DBBFF;--bg:linear-gradient(180deg,#0A1F3F,#0F3262 55%,#13407A);--panel:rgba(255,255,255,.08);--control:rgba(255,255,255,.14);--sel:rgba(141,187,255,.26);--bd:rgba(255,255,255,.15);--bar:rgba(8,26,56,.64);--pop:#0E2B55}
+/* Info do spot: botões de métrica 2 e 2 acima do gráfico */
+.phead>.tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:16px;overflow:visible;flex:1 1 auto}
+.phead>.tabs .tabb{min-height:24px;padding:2px 4px}

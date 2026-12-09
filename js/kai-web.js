@@ -229,6 +229,7 @@
       if (!x) { el.replaceChildren('—'); return; }
       fn(el, x);
       tweenIn(el);
+      if (name === 'wind' && window.Detalhes) Detalhes.refresh();
     });
   }
 
@@ -954,9 +955,53 @@
   dash.onData(function () { layout(); start(); });
   applyTheme(); syncPrefs(); layout(); syncSound();
 
+  /* ================= janelas de Vento e Clima (componente isolado: js/detalhes.js) ================= */
+  var dpWind = $('[data-dp="wind"]'), dpClima = $('[data-dp="clima"]');
+  function uvText(u) { return u <= 2 ? 'Baixo' : u <= 5 ? 'Moderado' : u <= 7 ? 'Alto' : u <= 10 ? 'Muito alto' : 'Extremo'; }
+  function detailData(kind) {
+    var x = ctx(); if (!x) return null;
+    var s = x.s, n = x.n, d0 = x.dy[0].r;
+    var windy = { zoom: 8, overlay: kind === 'wind' ? 'wind' : 'temp', metricWind: IMP() ? 'mph' : 'kt', metricTemp: IMP() ? '°F' : '°C' };
+    if (kind === 'wind') {
+      return {
+        place: titleOf(s), lat: s.lat, lng: s.lon, speedUnit: uS(), kite: x.sp.indexOf('kite') >= 0, windy: windy,
+        now: { v: cvS(n.wind_kn), gust: cvS(n.wind_gust), dir: n.wind_dir, cls: windCls(n.wind_kn) },
+        hours: x.hr.map(function (q) { return { hour: q.r.hour, v: cvS(q.r.wind_kn), dir: q.r.wind_dir, cls: windCls(q.r.wind_kn), kite: kiteFor(Math.max(1, q.r.wind_kn)) }; }),
+        days: x.dy.map(function (q) { return { label: q.r.dow, max: cvS(q.r.wind_max), cls: windCls(q.r.wind_max) }; })
+      };
+    }
+    var un = IMP() ? '°F' : '°C', un0 = '°', df = n.feels - n.temp;
+    var days = x.dy.slice(0, 6);
+    windy.zoom = 7;
+    return {
+      place: titleOf(s), lat: s.lat, lng: s.lon, windy: windy, unit: un0, cond: n.condition,
+      temp: cvT(n.temp), feels: cvT(n.feels), min: cvT(d0.temp_min), max: cvT(d0.temp_max),
+      uv: n.uv, uvText: uvText(n.uv),
+      feelsText: df <= -2 ? 'Mais fria que o termômetro' : df >= 2 ? 'Mais quente que o termômetro' : 'Parecida com a temperatura',
+      summary: n.condition + '. Máxima de ' + f0(cvT(d0.temp_max)) + un + ' e mínima de ' + f0(cvT(d0.temp_min)) + un + '; chance de chuva de ' + n.rain_prob + '% agora.',
+      hours: x.hr.slice(0, 6).map(function (q, k) { return { label: k === 0 ? 'Agora' : (q.r.hour < 10 ? '0' : '') + q.r.hour + 'h', temp: cvT(q.r.temp), rain: q.r.rain_prob }; }),
+      days: days.map(function (q, k) { return { label: q.r.dow, rain: q.r.rain_prob, min: cvT(q.r.temp_min), max: cvT(q.r.temp_max), current: k === 0 ? cvT(n.temp) : null }; })
+    };
+  }
+  if (window.Detalhes && EMBED) {
+    Detalhes.init({
+      root: $('#kw'), embed: EMBED, source: detailData,
+      openers: { wind: dpWind, clima: dpClima },
+      beforeOpen: function () { if (window.MiniMapa && MiniMapa.close) MiniMapa.close(); }
+    });
+  } else {
+    /* prévia do artefato: sem janelas, então a área não finge ser um botão */
+    [dpWind, dpClima].forEach(function (el) {
+      if (!el) return;
+      ['role', 'tabindex', 'aria-label', 'data-dp'].forEach(function (a) { el.removeAttribute(a); });
+      el.classList.remove('hit');
+    });
+  }
+
   /* ================= mini mapa dos favoritos (componente isolado: js/minimapa.js) ================= */
   var mmBtn = $('[data-mm-open]');
   if (mmBtn) {
+    mmBtn.addEventListener('click', function () { if (window.Detalhes) Detalhes.close(); }, true);
     if (!window.MiniMapa || !EMBED) mmBtn.hidden = true;   /* a prévia do artefato não carrega mapas */
     else {
       var mmSpot = function (s) { return { id: s.id, name: s.name, region: s.place, lat: s.lat, lng: s.lon, cam: s.cam || null }; };

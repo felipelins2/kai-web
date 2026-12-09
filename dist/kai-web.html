@@ -399,6 +399,9 @@ a.glass:hover{background:rgba(4,34,41,.75)}
 /* aparência Sistema: azul (Claro e Escuro seguem o tema do app) */
 .v.sys{--acc:#1D5FC4;--bg:linear-gradient(180deg,#F4F8FF,#E6EFFC);--panel:#E6EFFB;--control:#E6EFFB;--sel:rgba(29,95,196,.14);--bd:rgba(14,40,90,.13);--bar:rgba(246,250,255,.88);--pop:#F8FBFF}
 .v.sys.t-dark{--acc:#8DBBFF;--bg:linear-gradient(180deg,#0A1F3F,#0F3262 55%,#13407A);--panel:rgba(255,255,255,.08);--control:rgba(255,255,255,.14);--sel:rgba(141,187,255,.26);--bd:rgba(255,255,255,.15);--bar:rgba(8,26,56,.64);--pop:#0E2B55}
+/* Info do spot: botões de métrica 2 e 2 acima do gráfico */
+.phead>.tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:16px;overflow:visible;flex:1 1 auto}
+.phead>.tabs .tabb{min-height:24px;padding:2px 4px}
 
 /* Kai-web · MiniMapa — painel com globo. Só usa os tokens de tema do Kai
  * (--pop, --bar, --panel, --sel, --bd, --ink, --sec, --acc, --buoy, --ff); nenhuma cor fixa. */
@@ -491,6 +494,108 @@ a.glass:hover{background:rgba(4,34,41,.75)}
   .mm,.mm.on,.mm-scrim,.mm-toast{transition:none}
   .mm-mk.sel,.mm-ib.spin svg{animation:none}
 }
+
+/* Kai-web · Detalhes (Vento e Clima). Só tokens de tema do Kai; mesma geometria e transição do mini mapa. */
+.dp-scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s}
+.dp-scrim.on{opacity:1;pointer-events:auto}
+.dp{--dp-s:min(780px,calc(100vw - 48px),calc(100dvh - 48px));
+  position:fixed;z-index:41;top:50%;right:24px;width:var(--dp-s);height:var(--dp-s);
+  transform:translate(115%,-50%);transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s;visibility:hidden;
+  display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;
+  background:var(--pop);color:var(--ink);font:400 14px/1.3 var(--ff,Rubik,system-ui,sans-serif);
+  border:1px solid var(--bd);border-radius:22px;box-shadow:0 12px 32px rgba(0,0,0,.25);text-align:left}
+.dp.on{transform:translate(0,-50%);visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dp *{box-sizing:border-box;font-family:inherit}
+.dp button{font:inherit;color:inherit;cursor:pointer}
+.dp :is(button,a,[tabindex="0"]):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+.dp-top{flex:none;display:flex;align-items:center;gap:12px;padding:16px 16px 10px 20px}
+.dp-tt{flex:1;min-width:0}
+.dp-title{margin:0;font-size:28px;font-weight:700;line-height:1.1}
+.dp-place{margin-top:2px;color:var(--sec);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-x{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--bd);background:var(--control)}
+.dp-x:hover{background:var(--sel)}
+
+.dp-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:12px;padding:0 12px 12px}
+.dp-info{min-height:0;overflow:auto;padding:4px 8px 8px 8px;scrollbar-width:thin}
+.dp-map{position:relative;min-height:0;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--bd)}
+.dp-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dp-nomap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:var(--sec)}
+.dp-nomap p{margin:0}
+.dp-link{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid var(--bd);background:var(--control);color:var(--acc);font-weight:600;text-decoration:none}
+
+.dp-hero{display:flex;align-items:center;gap:14px}
+.dp-big b{font-size:56px;font-weight:300;line-height:1}
+.dp-big small{font-size:18px;color:var(--sec)}
+.dp-sky{flex:none;color:var(--acc)}
+.dp-l1{margin-top:6px;font-size:16px;font-weight:600}
+.dp-l2{margin-top:2px;color:var(--sec);font-size:13px}
+.dp-sum{margin:12px 0 0;font-size:15px;font-weight:500;line-height:1.35}
+.dp .dp-h{display:block;margin:22px 0 10px;font-size:14px;font-weight:600;color:var(--sec)}
+
+.dp-arrow{flex:none}
+.dp-arrow .ring{fill:none;stroke:var(--bd);stroke-width:1.5}
+.dp-arrow .ar{fill:var(--s,var(--acc))}
+.dp-hero.s-w,.dp-bar.s-w,.dp-pt.s-w,.dp-it.s-w,.dp-days li.s-w{--s:var(--wf)}
+.dp-hero.s-m,.dp-bar.s-m,.dp-pt.s-m,.dp-it.s-m,.dp-days li.s-m{--s:var(--mf)}
+.dp-hero.s-s,.dp-bar.s-s,.dp-pt.s-s,.dp-it.s-s,.dp-days li.s-s{--s:var(--sf)}
+
+.dp-slider{border-radius:12px;padding:4px 0;touch-action:none;cursor:crosshair}
+.dp-chart{display:block;width:100%;height:auto}
+.dp-bar rect{fill:var(--s,var(--acc));opacity:.5;transition:opacity .15s}
+.dp-bar.sel rect{opacity:1;stroke:var(--ink);stroke-width:1.5}
+.dp-bar text{font-size:9px;fill:var(--sec)}
+.dp-hd{margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--panel)}
+.dp-hh{font-size:15px;font-weight:600;margin-bottom:6px}
+.dp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.dp-it .dp-l{display:block;font-size:12px;color:var(--sec)}
+.dp-it .dp-v{font-size:17px;font-weight:600}
+.dp-it.s-w .dp-v,.dp-it.s-m .dp-v,.dp-it.s-s .dp-v{color:var(--ink)}
+.dp-periods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dp-pt{padding:10px 12px;border-radius:14px;background:var(--panel);border-left:4px solid var(--s,var(--acc))}
+.dp-pt .dp-n{font-size:12px;font-weight:600;color:var(--sec)}
+.dp-pt .dp-v{font-size:18px;font-weight:600}
+.dp-pt .dp-s{font-size:12px;color:var(--sec)}
+.dp-days{list-style:none;margin:0;padding:0}
+.dp-days li{display:flex;justify-content:space-between;align-items:center;min-height:38px;border-top:1px solid var(--bd);font-size:15px}
+.dp-days li:first-child{border-top:0}
+.dp-days li b{font-weight:600}
+
+.dp-hours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:10px 6px;border-radius:14px;background:var(--panel)}
+.dp-hc{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.dp-hc .dp-a{font-size:12px;font-weight:600;color:var(--sec)}
+.dp-hc .dp-dr,.dp-week .dp-dr{color:var(--wf)}
+.dp-hc .dp-r{font-size:12px;color:var(--sec)}
+.dp-hc .dp-t{font-size:16px;font-weight:600}
+.dp-week{list-style:none;margin:0;padding:0}
+.dp-week li{display:grid;grid-template-columns:44px 52px 34px minmax(40px,1fr) 34px;align-items:center;gap:8px;min-height:42px;border-top:1px solid var(--bd);font-size:15px}
+.dp-week li:first-child{border-top:0}
+.dp-week .dp-dw{font-weight:600}
+.dp-week .dp-rp{display:flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--wf)}
+.dp-week .dp-mn{text-align:right;color:var(--sec)}
+.dp-week .dp-rb{position:relative;height:6px;border-radius:999px;background:var(--sel)}
+.dp-week .dp-rb i{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--wf),var(--sf),var(--buoy))}
+.dp-week .dp-rb em{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);border:2px solid var(--pop)}
+.dp-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.dp-st{padding:12px;border-radius:14px;background:var(--panel)}
+.dp-st .dp-l{display:block;font-size:12px;font-weight:600;color:var(--sec)}
+.dp-st .dp-v{display:block;font-size:30px;font-weight:300;line-height:1.2}
+.dp-st .dp-s{font-size:12px;color:var(--sec)}
+
+/* abrir pelo Box 1 */
+.hit{cursor:pointer;border-radius:14px;transition:background .15s}
+.hit:hover{background:color-mix(in srgb,var(--sel) 55%,transparent)}
+.hit:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+
+@media (max-width:720px){
+  .dp{top:0;right:0;width:100vw;height:100dvh;border-radius:0;border:0;transform:translate(100%,0);padding-top:env(safe-area-inset-top)}
+  .dp.on{transform:translate(0,0)}
+  .dp-body{display:flex;flex-direction:column;overflow:auto;padding:0 12px 12px}
+  .dp-info{flex:none;overflow:visible;padding:4px 4px 8px}
+  .dp-map{flex:none;height:min(60vh,420px)}
+  .dp-title{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){.dp,.dp.on,.dp-scrim{transition:none}}
 
 </style>
 <style>
@@ -610,12 +715,12 @@ body{margin:0;background:#eef1f0}
 <main class="grid">
 <section class="card b1" aria-label="Condições agora"><div class="stack">
 <div class="sec s1" data-draw="wave">—</div>
-<div class="sec s2" data-draw="wind">—</div>
-<div class="sec s3" data-draw="clima">—</div>
+<div class="sec s2 hit" data-draw="wind" data-dp="wind" role="button" tabindex="0" aria-label="Vento: abrir detalhes">—</div>
+<div class="sec s3 hit" data-draw="clima" data-dp="clima" role="button" tabindex="0" aria-label="Clima: abrir detalhes">—</div>
 <div class="sec s4" data-draw="chuva">—</div>
 <div class="minis"><div data-draw="periodo">—</div><div data-draw="direcao">—</div><div data-draw="mare">—</div><div data-draw="agua">—</div></div>
 </div></section>
-<section class="card b2" aria-label="Favoritos"><div class="fhd"><div class="ftabs" role="group" aria-label="Filtrar a lista"><button type="button" class="lbl on" data-ftab="fav" aria-pressed="true">Favoritos</button><button type="button" class="lbl" data-ftab="live" aria-pressed="false">Ao vivo</button></div><span class="fact"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="currentColor"/></svg><button type="button" class="sqb" data-mm-open aria-label="Abrir o mini mapa dos favoritos"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></span></div>
+<section class="card b2" aria-label="Favoritos"><div class="fhd"><div class="ftabs" role="group" aria-label="Filtrar a lista"><button type="button" class="lbl on" data-ftab="fav" aria-pressed="true">Favoritos</button><button type="button" class="lbl" data-ftab="live" aria-pressed="false">Ao vivo</button></div><span class="fact"><button type="button" class="sqb" data-mm-open aria-label="Abrir o mini mapa dos favoritos"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></span></div>
 <div class="favhead" data-draw="favhead">—</div>
 <ul class="favlist" data-draw="favlist" aria-label="Lista de spots favoritos"></ul></section>
 <section class="card b3" aria-label="Info do spot"><div class="b3hd"><h3 class="lbl">Info do spot</h3><div class="b3links" data-draw="b3links"></div></div>
@@ -624,8 +729,7 @@ body{margin:0;background:#eef1f0}
 <button type="button" class="sqb" data-sound aria-pressed="false" aria-label="Ativar o som da câmera"><svg class="snd-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg><svg class="snd-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
 <button type="button" class="sqb" data-cam="-1" aria-label="Câmera anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="sqb" data-cam="1" aria-label="Próxima câmera"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
 <div class="camwrap"><div class="bd" data-draw="cam">—</div></div>
-<div class="camlist" data-draw="camlist" aria-label="Lista de câmeras"></div>
-<p class="l2">Toca sozinha e sem som; use a lista ou as setas para trocar de câmera</p></section>
+<div class="camlist" data-draw="camlist" aria-label="Lista de câmeras"></div></section>
 </main></div></div>
 </div>
 </div>
@@ -1094,6 +1198,295 @@ window.KAI = {"spots":[{"id":"banzai","name":"North Shore","place":"Banzai Pipel
 
 </script>
 <script>
+/* Kai-web · Detalhes — janelas de Vento e de Clima (mesmo tamanho e transição do mini mapa).
+ *
+ * Componente isolado: não conhece unidades, spots nem dados. Quem usa entrega, já convertidos:
+ *   Detalhes.init({ root, embed, openers: { wind: el, clima: el }, source: function (kind) -> dados|null,
+ *                   beforeOpen: function () })
+ *   Detalhes.open(kind) · close() · refresh()
+ *
+ * `source('wind')`  -> { place, lat, lng, speedUnit, kite, now:{v,gust,dir,cls}, hours:[{hour,v,dir,cls,kite}],
+ *                        days:[{label,max,cls}], windy:{ zoom, overlay, metricWind, metricTemp } }
+ * `source('clima')` -> { place, temp, feels, cond, min, max, unit, uv, uvText, feelsText, summary,
+ *                        hours:[{label,temp,rain}], days:[{label,rain,min,max,current}], windy:{...} }
+ * Só usa os tokens de tema do Kai (nenhuma cor fixa). */
+(function () {
+  'use strict';
+  var O, panel, scrim, els = {}, kind = null, selHour = 0, lastUrl = '', opener = null;
+
+  function h(tag, cls, kids) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    for (var i = 2; i < arguments.length; i++) {
+      var k = arguments[i];
+      if (k == null || k === false) continue;
+      e.append(k.nodeType ? k : document.createTextNode(String(k)));
+    }
+    return e;
+  }
+  var NS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    for (var i = 2; i < arguments.length; i++) if (arguments[i]) e.append(arguments[i]);
+    return e;
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function r0(v) { return String(Math.round(v)); }
+  function r1(v) { return (Math.round(v * 10) / 10).toFixed(1).replace('.', ','); }
+  var DIRS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
+  function dirName(d) { return DIRS[Math.round((((d % 360) + 360) % 360) / 22.5) % 16]; }
+
+  var ICON = {
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    wind: '<path d="M3 9h11a3 3 0 10-3-3M3 15h15a3 3 0 11-3 3M3 12h7"/>',
+    drop: '<path d="M12 3s6 6.4 6 11a6 6 0 11-12 0c0-4.6 6-11 6-11z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+    cloud: '<path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.6 1.5A3.3 3.3 0 0117 18z"/>',
+    part: '<circle cx="8.5" cy="8" r="3"/><path d="M8.5 2v1.2M2.5 8h1.2M4.3 3.8l.9.9M12.7 3.8l-.9.9"/><path d="M9 19a3.5 3.5 0 010-7 5 5 0 019.6 1.4A2.8 2.8 0 0118 19z"/>',
+    rain: '<path d="M7 14a4 4 0 010-8 5.5 5.5 0 0110.6 1.5A3.3 3.3 0 0117 14z"/><path d="M9 17l-1 3M13 17l-1 3M17 17l-1 3"/>',
+    storm: '<path d="M7 13a4 4 0 010-8 5.5 5.5 0 0110.6 1.5A3.3 3.3 0 0117 13z"/><path d="M12 13l-2 4h3l-2 4"/>',
+    fog: '<path d="M4 9h16M3 13h18M6 17h12"/>',
+    snow: '<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>'
+  };
+  function icon(name, size, cls) {
+    var s = sv('svg', { viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', 'class': cls || '' });
+    s.innerHTML = ICON[name]; // texto fixo deste arquivo
+    return s;
+  }
+  function skyIcon(c) {
+    c = (c || '').toLowerCase();
+    if (/trovoada|tempestade/.test(c)) return 'storm';
+    if (/chuva|pancada|garoa/.test(c)) return 'rain';
+    if (/neve/.test(c)) return 'snow';
+    if (/neblina|nevoeiro/.test(c)) return 'fog';
+    if (/parcial|poucas/.test(c)) return 'part';
+    if (/nublado|encoberto/.test(c)) return 'cloud';
+    return 'sun';
+  }
+
+  /* ---------- Windy embutido ---------- */
+  function windyUrl(w, lat, lng) {
+    var q = ['lat=' + lat, 'lon=' + lng, 'detailLat=' + lat, 'detailLon=' + lng, 'width=650', 'height=450', 'zoom=' + (w.zoom || 8),
+      'level=surface', 'overlay=' + (w.overlay || 'wind'), 'product=ecmwf', 'menu=', 'message=true', 'marker=true', 'calendar=now',
+      'pressure=', 'type=map', 'location=coordinates', 'detail=', 'metricWind=' + (w.metricWind || 'kt'),
+      'metricTemp=' + encodeURIComponent(w.metricTemp || '°C'), 'radarRange=-1'];
+    return 'https://embed.windy.com/embed2.html?' + q.join('&');
+  }
+  function mapBox(d) {
+    var box = els.map; box.textContent = '';
+    var url = windyUrl(d.windy || {}, d.lat, d.lng);
+    if (O.embed) {
+      var f = h('iframe', 'dp-frame');
+      f.title = 'Mapa do Windy: ' + (d.kind === 'wind' ? 'vento' : 'temperatura') + ' em ' + d.place;
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.src = url;
+      box.append(f);
+    } else {
+      var a = h('a', 'dp-link', icon('ext', 16), ' Abrir o mapa no Windy');
+      a.href = 'https://www.windy.com/' + d.lat + '/' + d.lng + '?' + d.lat + ',' + d.lng + ',8'; a.target = '_blank'; a.rel = 'noopener';
+      box.append(h('div', 'dp-nomap', h('p', '', 'O mapa do Windy aparece no site publicado.'), a));
+    }
+    lastUrl = url;
+  }
+
+  /* ---------- VENTO ---------- */
+  function arrow(dir, size) {
+    return sv('svg', { viewBox: '-20 -20 40 40', width: size, height: size, 'class': 'dp-arrow', role: 'img', 'aria-label': 'Vento de ' + dirName(dir) },
+      sv('circle', { r: 18, 'class': 'ring' }),
+      sv('g', { transform: 'rotate(' + (dir + 180) + ')' }, sv('polygon', { points: '0,-12 5,-2 1.6,-2 1.6,11 -1.6,11 -1.6,-2 -5,-2', 'class': 'ar' })));
+  }
+  function periods(hours) {
+    var defs = [['Madrugada', 0, 6], ['Manhã', 6, 12], ['Tarde', 12, 18], ['Noite', 18, 24]], out = [];
+    defs.forEach(function (p) {
+      var hs = hours.filter(function (x) { return x.hour >= p[1] && x.hour < p[2]; });
+      if (!hs.length) return;
+      var sum = 0, mx = 0, sx = 0, sy = 0;
+      hs.forEach(function (x) { sum += x.v; mx = Math.max(mx, x.v); sx += Math.sin(x.dir * Math.PI / 180); sy += Math.cos(x.dir * Math.PI / 180); });
+      out.push({ name: p[0], avg: sum / hs.length, max: mx, dir: (Math.atan2(sx, sy) * 180 / Math.PI + 360) % 360, cls: hs[0].cls });
+    });
+    return out;
+  }
+  function renderWind(d) {
+    var n = d.now, u = d.speedUnit, info = els.info; info.textContent = '';
+    info.append(
+      h('div', 'dp-hero ' + n.cls,
+        arrow(n.dir, 64),
+        h('div', 'dp-big', h('b', '', r0(n.v)), h('small', '', ' ' + u))),
+      h('div', 'dp-l1', 'Rajada ' + r0(n.gust) + ' ' + u + ' · de ' + dirName(n.dir)),
+      h('div', 'dp-l2', 'Vento médio; rajada é o pico'));
+
+    /* gráfico interativo: próximas 24 h */
+    var H = d.hours, W = 288, HT = 112, bw = W / H.length, mx = Math.max.apply(null, H.map(function (x) { return x.v; }).concat([1]));
+    if (selHour >= H.length) selHour = 0;
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + (HT + 16), 'class': 'dp-chart', 'aria-hidden': 'true' });
+    var bars = [];
+    H.forEach(function (x, i) {
+      var bh = Math.max(3, x.v / mx * (HT - 14));
+      var g = sv('g', { 'class': 'dp-bar ' + x.cls + (i === selHour ? ' sel' : '') });
+      g.append(sv('rect', { x: i * bw + 1, y: HT - bh, width: Math.max(2, bw - 2), height: bh, rx: 2 }));
+      if (i % 3 === 0) { var t = sv('text', { x: i * bw + bw / 2, y: HT + 12, 'text-anchor': 'middle' }); t.textContent = pad(x.hour) + 'h'; g.append(t); }
+      svg.append(g); bars.push(g);
+    });
+    var slider = h('div', 'dp-slider', svg);
+    slider.tabIndex = 0; slider.setAttribute('role', 'slider');
+    slider.setAttribute('aria-label', 'Vento hora a hora. Use as setas para trocar a hora.');
+    slider.setAttribute('aria-valuemin', '0'); slider.setAttribute('aria-valuemax', String(H.length - 1));
+    var detail = h('div', 'dp-hd');
+    function paintHour() {
+      var x = H[selHour];
+      bars.forEach(function (b, i) { b.classList.toggle('sel', i === selHour); });
+      slider.setAttribute('aria-valuenow', String(selHour));
+      slider.setAttribute('aria-valuetext', pad(x.hour) + 'h: ' + r0(x.v) + ' ' + u + ' de ' + dirName(x.dir));
+      detail.textContent = '';
+      detail.append(
+        h('div', 'dp-hh', selHour === 0 ? 'Agora · ' + pad(x.hour) + ':00' : pad(x.hour) + ':00'),
+        h('div', 'dp-grid',
+          item('Vento', r0(x.v) + ' ' + u, x.cls),
+          item('Direção', dirName(x.dir) + ' · ' + r0(x.dir) + '°'),
+          selHour === 0 ? item('Rajada', r0(n.gust) + ' ' + u) : null,
+          d.kite ? item('Vela ideal', x.kite + ' m²') : null));
+    }
+    function pick(ev) {
+      var r = svg.getBoundingClientRect(); if (!r.width) return;
+      var i = Math.max(0, Math.min(H.length - 1, Math.floor((ev.clientX - r.left) / r.width * H.length)));
+      if (i !== selHour) { selHour = i; paintHour(); }
+    }
+    slider.addEventListener('pointermove', pick);
+    slider.addEventListener('pointerdown', pick);
+    slider.addEventListener('keydown', function (e) {
+      var k = e.key, i = selHour;
+      if (k === 'ArrowRight' || k === 'ArrowUp') i++; else if (k === 'ArrowLeft' || k === 'ArrowDown') i--;
+      else if (k === 'Home') i = 0; else if (k === 'End') i = H.length - 1; else return;
+      e.preventDefault(); selHour = Math.max(0, Math.min(H.length - 1, i)); paintHour();
+    });
+    paintHour();
+    info.append(h('h3', 'dp-h', 'Vento por hora'), slider, detail);
+
+    var pr = periods(H);
+    if (pr.length) {
+      var grid = h('div', 'dp-periods');
+      pr.forEach(function (p) {
+        grid.append(h('div', 'dp-pt ' + p.cls, h('div', 'dp-n', p.name), h('div', 'dp-v', r0(p.avg) + ' ' + u), h('div', 'dp-s', 'máx. ' + r0(p.max) + ' · ' + dirName(p.dir))));
+      });
+      info.append(h('h3', 'dp-h', 'Por período'), grid);
+    }
+    if (d.days && d.days.length) {
+      var ul = h('ul', 'dp-days');
+      d.days.forEach(function (x) { ul.append(h('li', x.cls, h('span', '', x.label), h('b', '', 'até ' + r0(x.max) + ' ' + u))); });
+      info.append(h('h3', 'dp-h', 'Próximos dias'), ul);
+    }
+  }
+  function item(label, value, cls) {
+    return h('div', 'dp-it' + (cls ? ' ' + cls : ''), h('span', 'dp-l', label), h('b', 'dp-v', value));
+  }
+
+  /* ---------- CLIMA ---------- */
+  function renderClima(d) {
+    var info = els.info, un = d.unit; info.textContent = '';
+    info.append(
+      h('div', 'dp-hero', icon(skyIcon(d.cond), 44, 'dp-sky'), h('div', 'dp-big', h('b', '', r0(d.temp) + un))),
+      h('div', 'dp-l1', d.cond),
+      h('div', 'dp-l2', 'Máx. ' + r0(d.max) + un + '  Mín. ' + r0(d.min) + un),
+      h('p', 'dp-sum', d.summary));
+    var row = h('div', 'dp-hours');
+    d.hours.forEach(function (x) {
+      row.append(h('div', 'dp-hc', h('span', 'dp-a', x.label), icon('drop', 16, 'dp-dr'), h('span', 'dp-r', r0(x.rain) + '%'), h('b', 'dp-t', r0(x.temp) + un)));
+    });
+    info.append(h('h3', 'dp-h', 'Previsão por hora'), row);
+
+    var lo = Math.min.apply(null, d.days.map(function (x) { return x.min; })), hi = Math.max.apply(null, d.days.map(function (x) { return x.max; })), span = Math.max(1, hi - lo);
+    var ul = h('ul', 'dp-week');
+    d.days.forEach(function (x) {
+      var a = (x.min - lo) / span * 100, b = (x.max - lo) / span * 100;
+      var bar = h('span', 'dp-rb', h('i', '', ''));
+      bar.firstChild.style.left = a + '%'; bar.firstChild.style.width = Math.max(b - a, 4) + '%';
+      if (x.current != null) { var dot = h('em', ''); dot.style.left = ((x.current - lo) / span * 100) + '%'; bar.append(dot); }
+      ul.append(h('li', '', h('span', 'dp-dw', x.label), h('span', 'dp-rp', icon('drop', 13, 'dp-dr'), r0(x.rain) + '%'), h('span', 'dp-mn', r0(x.min) + un), bar, h('span', 'dp-mx', r0(x.max) + un)));
+    });
+    info.append(h('h3', 'dp-h', 'Próximos ' + d.days.length + ' dias'), ul);
+
+    info.append(h('div', 'dp-stats',
+      h('div', 'dp-st', h('span', 'dp-l', 'Índice UV'), h('b', 'dp-v', String(d.uv)), h('span', 'dp-s', d.uvText)),
+      h('div', 'dp-st', h('span', 'dp-l', 'Sensação'), h('b', 'dp-v', r0(d.feels) + un), h('span', 'dp-s', d.feelsText))));
+  }
+
+  /* ---------- painel ---------- */
+  function build() {
+    scrim = h('div', 'dp-scrim');
+    panel = h('aside', 'dp');
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-hidden', 'true'); panel.inert = true;
+    els.title = h('h2', 'dp-title', ''); els.title.id = 'dp-title'; panel.setAttribute('aria-labelledby', 'dp-title');
+    els.place = h('div', 'dp-place', '');
+    els.close = h('button', 'dp-x', icon('close', 20)); els.close.type = 'button'; els.close.setAttribute('aria-label', 'Fechar');
+    els.info = h('div', 'dp-info'); els.map = h('div', 'dp-map');
+    panel.append(h('div', 'dp-top', h('div', 'dp-tt', els.title, els.place), els.close), h('div', 'dp-body', els.info, els.map));
+    O.root.append(scrim, panel);
+    scrim.addEventListener('click', close); els.close.addEventListener('click', close);
+    document.addEventListener('keydown', onKey, true);
+  }
+  function onKey(e) {
+    if (!panel || !panel.classList.contains('on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = [].slice.call(panel.querySelectorAll('button,a[href],iframe,[tabindex="0"]')).filter(function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (!panel.contains(a)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  }
+  function render(keepMap) {
+    var d = O.source(kind);
+    if (!d) { els.info.textContent = ''; els.info.append(h('p', 'dp-l2', 'Sem dados para este spot agora.')); return; }
+    d.kind = kind;
+    els.title.textContent = kind === 'wind' ? 'Vento' : 'Clima';
+    els.place.textContent = d.place;
+    panel.classList.toggle('k-wind', kind === 'wind'); panel.classList.toggle('k-clima', kind === 'clima');
+    var top = els.info.scrollTop;
+    if (kind === 'wind') renderWind(d); else renderClima(d);
+    els.info.scrollTop = top;
+    var url = windyUrl(d.windy || {}, d.lat, d.lng);
+    if (!keepMap || url !== lastUrl || !els.map.firstChild) mapBox(d);
+  }
+  function open(k, from) {
+    if (!panel) return;
+    if (O.beforeOpen) O.beforeOpen();
+    if (kind !== k) selHour = 0;
+    kind = k; opener = from || O.openers[k] || null;
+    render(false);
+    panel.inert = false; panel.removeAttribute('aria-hidden'); panel.classList.add('on'); scrim.classList.add('on');
+    Object.keys(O.openers).forEach(function (n) { if (O.openers[n]) O.openers[n].setAttribute('aria-expanded', n === k ? 'true' : 'false'); });
+    setTimeout(function () { els.close.focus(); }, 60);
+  }
+  function close() {
+    if (!panel || !panel.classList.contains('on')) return;
+    var had = panel.contains(document.activeElement);
+    panel.classList.remove('on'); scrim.classList.remove('on'); panel.inert = true; panel.setAttribute('aria-hidden', 'true');
+    Object.keys(O.openers).forEach(function (n) { if (O.openers[n]) O.openers[n].setAttribute('aria-expanded', 'false'); });
+    els.map.textContent = ''; lastUrl = ''; /* descarrega o Windy ao fechar */
+    if (had && opener && opener.focus) opener.focus();
+  }
+  function refresh() { if (panel && panel.classList.contains('on')) render(true); }
+  function isOpen() { return !!(panel && panel.classList.contains('on')); }
+
+  function init(o) {
+    O = o; O.openers = O.openers || {};
+    build();
+    Object.keys(O.openers).forEach(function (k) {
+      var el = O.openers[k]; if (!el) return;
+      el.setAttribute('aria-haspopup', 'dialog'); el.setAttribute('aria-expanded', 'false');
+      el.addEventListener('click', function () { if (isOpen() && kind === k) close(); else open(k, el); });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (isOpen() && kind === k) close(); else open(k, el); }
+      });
+    });
+  }
+  window.Detalhes = { init: init, open: open, close: close, refresh: refresh, isOpen: isOpen };
+})();
+
+</script>
+<script>
 /* Kai-web · interface. Roda no site independente (com js/shim.js) e no artefato (com o runtime `dash`). */
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
@@ -1325,6 +1718,7 @@ window.KAI = {"spots":[{"id":"banzai","name":"North Shore","place":"Banzai Pipel
       if (!x) { el.replaceChildren('—'); return; }
       fn(el, x);
       tweenIn(el);
+      if (name === 'wind' && window.Detalhes) Detalhes.refresh();
     });
   }
 
@@ -2050,9 +2444,53 @@ window.KAI = {"spots":[{"id":"banzai","name":"North Shore","place":"Banzai Pipel
   dash.onData(function () { layout(); start(); });
   applyTheme(); syncPrefs(); layout(); syncSound();
 
+  /* ================= janelas de Vento e Clima (componente isolado: js/detalhes.js) ================= */
+  var dpWind = $('[data-dp="wind"]'), dpClima = $('[data-dp="clima"]');
+  function uvText(u) { return u <= 2 ? 'Baixo' : u <= 5 ? 'Moderado' : u <= 7 ? 'Alto' : u <= 10 ? 'Muito alto' : 'Extremo'; }
+  function detailData(kind) {
+    var x = ctx(); if (!x) return null;
+    var s = x.s, n = x.n, d0 = x.dy[0].r;
+    var windy = { zoom: 8, overlay: kind === 'wind' ? 'wind' : 'temp', metricWind: IMP() ? 'mph' : 'kt', metricTemp: IMP() ? '°F' : '°C' };
+    if (kind === 'wind') {
+      return {
+        place: titleOf(s), lat: s.lat, lng: s.lon, speedUnit: uS(), kite: x.sp.indexOf('kite') >= 0, windy: windy,
+        now: { v: cvS(n.wind_kn), gust: cvS(n.wind_gust), dir: n.wind_dir, cls: windCls(n.wind_kn) },
+        hours: x.hr.map(function (q) { return { hour: q.r.hour, v: cvS(q.r.wind_kn), dir: q.r.wind_dir, cls: windCls(q.r.wind_kn), kite: kiteFor(Math.max(1, q.r.wind_kn)) }; }),
+        days: x.dy.map(function (q) { return { label: q.r.dow, max: cvS(q.r.wind_max), cls: windCls(q.r.wind_max) }; })
+      };
+    }
+    var un = IMP() ? '°F' : '°C', un0 = '°', df = n.feels - n.temp;
+    var days = x.dy.slice(0, 6);
+    windy.zoom = 7;
+    return {
+      place: titleOf(s), lat: s.lat, lng: s.lon, windy: windy, unit: un0, cond: n.condition,
+      temp: cvT(n.temp), feels: cvT(n.feels), min: cvT(d0.temp_min), max: cvT(d0.temp_max),
+      uv: n.uv, uvText: uvText(n.uv),
+      feelsText: df <= -2 ? 'Mais fria que o termômetro' : df >= 2 ? 'Mais quente que o termômetro' : 'Parecida com a temperatura',
+      summary: n.condition + '. Máxima de ' + f0(cvT(d0.temp_max)) + un + ' e mínima de ' + f0(cvT(d0.temp_min)) + un + '; chance de chuva de ' + n.rain_prob + '% agora.',
+      hours: x.hr.slice(0, 6).map(function (q, k) { return { label: k === 0 ? 'Agora' : (q.r.hour < 10 ? '0' : '') + q.r.hour + 'h', temp: cvT(q.r.temp), rain: q.r.rain_prob }; }),
+      days: days.map(function (q, k) { return { label: q.r.dow, rain: q.r.rain_prob, min: cvT(q.r.temp_min), max: cvT(q.r.temp_max), current: k === 0 ? cvT(n.temp) : null }; })
+    };
+  }
+  if (window.Detalhes && EMBED) {
+    Detalhes.init({
+      root: $('#kw'), embed: EMBED, source: detailData,
+      openers: { wind: dpWind, clima: dpClima },
+      beforeOpen: function () { if (window.MiniMapa && MiniMapa.close) MiniMapa.close(); }
+    });
+  } else {
+    /* prévia do artefato: sem janelas, então a área não finge ser um botão */
+    [dpWind, dpClima].forEach(function (el) {
+      if (!el) return;
+      ['role', 'tabindex', 'aria-label', 'data-dp'].forEach(function (a) { el.removeAttribute(a); });
+      el.classList.remove('hit');
+    });
+  }
+
   /* ================= mini mapa dos favoritos (componente isolado: js/minimapa.js) ================= */
   var mmBtn = $('[data-mm-open]');
   if (mmBtn) {
+    mmBtn.addEventListener('click', function () { if (window.Detalhes) Detalhes.close(); }, true);
     if (!window.MiniMapa || !EMBED) mmBtn.hidden = true;   /* a prévia do artefato não carrega mapas */
     else {
       var mmSpot = function (s) { return { id: s.id, name: s.name, region: s.place, lat: s.lat, lng: s.lon, cam: s.cam || null }; };

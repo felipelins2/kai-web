@@ -7,6 +7,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="css/kai-web.css">
 <link rel="stylesheet" href="css/minimapa.css">
+<link rel="stylesheet" href="css/detalhes.css">
 <style>
 :root{--color-fg:#1a1a1a;--color-fg-muted:#55605e}
 @media (prefers-color-scheme:dark){:root{--color-fg:#e9f2f0;--color-fg-muted:#9db0ac}body{background:#0d1214}}
@@ -124,12 +125,12 @@ body{margin:0;background:#eef1f0}
 <main class="grid">
 <section class="card b1" aria-label="Condições agora"><div class="stack">
 <div class="sec s1" data-draw="wave">—</div>
-<div class="sec s2" data-draw="wind">—</div>
-<div class="sec s3" data-draw="clima">—</div>
+<div class="sec s2 hit" data-draw="wind" data-dp="wind" role="button" tabindex="0" aria-label="Vento: abrir detalhes">—</div>
+<div class="sec s3 hit" data-draw="clima" data-dp="clima" role="button" tabindex="0" aria-label="Clima: abrir detalhes">—</div>
 <div class="sec s4" data-draw="chuva">—</div>
 <div class="minis"><div data-draw="periodo">—</div><div data-draw="direcao">—</div><div data-draw="mare">—</div><div data-draw="agua">—</div></div>
 </div></section>
-<section class="card b2" aria-label="Favoritos"><div class="fhd"><div class="ftabs" role="group" aria-label="Filtrar a lista"><button type="button" class="lbl on" data-ftab="fav" aria-pressed="true">Favoritos</button><button type="button" class="lbl" data-ftab="live" aria-pressed="false">Ao vivo</button></div><span class="fact"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="currentColor"/></svg><button type="button" class="sqb" data-mm-open aria-label="Abrir o mini mapa dos favoritos"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></span></div>
+<section class="card b2" aria-label="Favoritos"><div class="fhd"><div class="ftabs" role="group" aria-label="Filtrar a lista"><button type="button" class="lbl on" data-ftab="fav" aria-pressed="true">Favoritos</button><button type="button" class="lbl" data-ftab="live" aria-pressed="false">Ao vivo</button></div><span class="fact"><button type="button" class="sqb" data-mm-open aria-label="Abrir o mini mapa dos favoritos"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></span></div>
 <div class="favhead" data-draw="favhead">—</div>
 <ul class="favlist" data-draw="favlist" aria-label="Lista de spots favoritos"></ul></section>
 <section class="card b3" aria-label="Info do spot"><div class="b3hd"><h3 class="lbl">Info do spot</h3><div class="b3links" data-draw="b3links"></div></div>
@@ -138,14 +139,14 @@ body{margin:0;background:#eef1f0}
 <button type="button" class="sqb" data-sound aria-pressed="false" aria-label="Ativar o som da câmera"><svg class="snd-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg><svg class="snd-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
 <button type="button" class="sqb" data-cam="-1" aria-label="Câmera anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="sqb" data-cam="1" aria-label="Próxima câmera"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
 <div class="camwrap"><div class="bd" data-draw="cam">—</div></div>
-<div class="camlist" data-draw="camlist" aria-label="Lista de câmeras"></div>
-<p class="l2">Toca sozinha e sem som; use a lista ou as setas para trocar de câmera</p></section>
+<div class="camlist" data-draw="camlist" aria-label="Lista de câmeras"></div></section>
 </main></div></div>
 </div>
 </div>
 <script src="js/data.js"></script>
 <script src="js/shim.js"></script>
 <script src="js/minimapa.js"></script>
+<script src="js/detalhes.js"></script>
 <script src="js/kai-web.js"></script>
 </body>
 </html>

@@ -8,7 +8,8 @@ html = rd('index.html')
 css = re.sub(r"url\('\.\./(fonts/[^']+)'\)", lambda m: "url('data:font/ttf;base64,%s')" % b64(m.group(1)), rd('css/kai-web.css'))
 logo = 'data:image/png;base64,' + b64('assets/logo.png')
 css += '\n' + rd('css/minimapa.css')
-html = html.replace('<link rel="stylesheet" href="css/kai-web.css">\n<link rel="stylesheet" href="css/minimapa.css">', '<style>\n' + css + '\n</style>')
+css += '\n' + rd('css/detalhes.css')
+html = html.replace('<link rel="stylesheet" href="css/kai-web.css">\n<link rel="stylesheet" href="css/minimapa.css">\n<link rel="stylesheet" href="css/detalhes.css">', '<style>\n' + css + '\n</style>')
 html = html.replace('assets/logo.png', logo)
 def sc(m):
     return '<script>\n' + rd(m.group(1)).replace('</script', '<\\/script') + '\n</script>'

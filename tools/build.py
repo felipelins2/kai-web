@@ -215,12 +215,12 @@ NEXT = ic('<path d="M9 6l6 6-6 6"/>', 18)
 GRID = f'''<main class="grid">
 <section class="card b1" aria-label="Condições agora"><div class="stack">
 <div class="sec s1" data-draw="wave">—</div>
-<div class="sec s2" data-draw="wind">—</div>
-<div class="sec s3" data-draw="clima">—</div>
+<div class="sec s2 hit" data-draw="wind" data-dp="wind" role="button" tabindex="0" aria-label="Vento: abrir detalhes">—</div>
+<div class="sec s3 hit" data-draw="clima" data-dp="clima" role="button" tabindex="0" aria-label="Clima: abrir detalhes">—</div>
 <div class="sec s4" data-draw="chuva">—</div>
 <div class="minis"><div data-draw="periodo">—</div><div data-draw="direcao">—</div><div data-draw="mare">—</div><div data-draw="agua">—</div></div>
 </div></section>
-<section class="card b2" aria-label="Favoritos"><div class="fhd"><div class="ftabs" role="group" aria-label="Filtrar a lista"><button type="button" class="lbl on" data-ftab="fav" aria-pressed="true">Favoritos</button><button type="button" class="lbl" data-ftab="live" aria-pressed="false">Ao vivo</button></div><span class="fact">{STAR}<button type="button" class="sqb" data-mm-open aria-label="Abrir o mini mapa dos favoritos">{EXPAND}</button></span></div>
+<section class="card b2" aria-label="Favoritos"><div class="fhd"><div class="ftabs" role="group" aria-label="Filtrar a lista"><button type="button" class="lbl on" data-ftab="fav" aria-pressed="true">Favoritos</button><button type="button" class="lbl" data-ftab="live" aria-pressed="false">Ao vivo</button></div><span class="fact"><button type="button" class="sqb" data-mm-open aria-label="Abrir o mini mapa dos favoritos">{EXPAND}</button></span></div>
 <div class="favhead" data-draw="favhead">—</div>
 <ul class="favlist" data-draw="favlist" aria-label="Lista de spots favoritos"></ul></section>
 <section class="card b3" aria-label="Info do spot"><div class="b3hd"><h3 class="lbl">Info do spot</h3><div class="b3links" data-draw="b3links"></div></div>
@@ -229,8 +229,7 @@ GRID = f'''<main class="grid">
 <button type="button" class="sqb" data-sound aria-pressed="false" aria-label="Ativar o som da câmera">{SND}</button>
 <button type="button" class="sqb" data-cam="-1" aria-label="Câmera anterior">{PREV}</button><button type="button" class="sqb" data-cam="1" aria-label="Próxima câmera">{NEXT}</button></div>
 <div class="camwrap"><div class="bd" data-draw="cam">—</div></div>
-<div class="camlist" data-draw="camlist" aria-label="Lista de câmeras"></div>
-<p class="l2">Toca sozinha e sem som; use a lista ou as setas para trocar de câmera</p></section>
+<div class="camlist" data-draw="camlist" aria-label="Lista de câmeras"></div></section>
 </main>'''
 
 
@@ -251,6 +250,7 @@ STANDALONE = '''<!doctype html>
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="css/kai-web.css">
 <link rel="stylesheet" href="css/minimapa.css">
+<link rel="stylesheet" href="css/detalhes.css">
 <style>
 :root{--color-fg:#1a1a1a;--color-fg-muted:#55605e}
 @media (prefers-color-scheme:dark){:root{--color-fg:#e9f2f0;--color-fg-muted:#9db0ac}body{background:#0d1214}}
@@ -264,6 +264,7 @@ body{margin:0;background:#eef1f0}
 <script src="js/data.js"></script>
 <script src="js/shim.js"></script>
 <script src="js/minimapa.js"></script>
+<script src="js/detalhes.js"></script>
 <script src="js/kai-web.js"></script>
 </body>
 </html>
