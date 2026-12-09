@@ -220,7 +220,7 @@ GRID = f'''<main class="grid">
 <div class="sec s4" data-draw="chuva">—</div>
 <div class="minis"><div data-draw="periodo">—</div><div data-draw="direcao">—</div><div data-draw="mare">—</div><div data-draw="agua">—</div></div>
 </div></section>
-<section class="card b2" aria-label="Favoritos"><div class="fhd"><h3 class="lbl">Favoritos</h3><span class="fact">{STAR}<button type="button" class="sqb" data-mm-open aria-label="Abrir o mini mapa dos favoritos">{EXPAND}</button></span></div>
+<section class="card b2" aria-label="Favoritos"><div class="fhd"><div class="ftabs" role="group" aria-label="Filtrar a lista"><button type="button" class="lbl on" data-ftab="fav" aria-pressed="true">Favoritos</button><button type="button" class="lbl" data-ftab="live" aria-pressed="false">Ao vivo</button></div><span class="fact">{STAR}<button type="button" class="sqb" data-mm-open aria-label="Abrir o mini mapa dos favoritos">{EXPAND}</button></span></div>
 <div class="favhead" data-draw="favhead">—</div>
 <ul class="favlist" data-draw="favlist" aria-label="Lista de spots favoritos"></ul></section>
 <section class="card b3" aria-label="Info do spot"><div class="b3hd"><h3 class="lbl">Info do spot</h3><div class="b3links" data-draw="b3links"></div></div>

@@ -2,7 +2,7 @@
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
   var EMBED = !!(window.dash && window.dash.standalone);
-  var S = { spot: 'banzai', q: '', hm: 'wave_height', hv: 'chart', dd: 5, dm: 'wave_max', msg: '', sound: false };
+  var S = { spot: 'banzai', q: '', hm: 'wave_height', hv: 'chart', dd: 5, dm: 'wave_max', msg: '', sound: false, ftab: 'fav' };
   var ANIM = true, DUR = 700;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -108,7 +108,8 @@
     var v = $('#kw'); if (!v) return;
     var mode = P.mode;
     if (mode === 'system') mode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-    v.classList.remove('t-light', 't-dark', 't-custom');
+    v.classList.remove('t-light', 't-dark', 't-custom', 'sys');
+    if (P.mode === 'system') v.classList.add('sys');
     VARS.forEach(function (k) { v.style.removeProperty(k); });
     if (mode === 'custom') {
       v.classList.add('t-custom');
@@ -198,6 +199,16 @@
     var list = dsRows('spots').map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return enabled(x.s); });
     list.sort(function (a, b) { return ((a.s.id === P.home) ? 0 : 1) - ((b.s.id === P.home) ? 0 : 1) || a.i - b.i; });
     return list;
+  }
+  /* ids dos favoritos (os do mini mapa; sem ele, so o spot preferido) */
+  function favIds() {
+    var f = (window.MiniMapa && MiniMapa.favorites) ? MiniMapa.favorites() : [{ id: P.home }];
+    return f.map(function (x) { return x.id; });
+  }
+  /* lista do Box 2: Favoritos ou Ao vivo */
+  function boxList() {
+    var ids = favIds();
+    return ordered().filter(function (x) { return S.ftab === 'live' ? !!x.s.cam : ids.indexOf(x.s.id) >= 0; });
   }
   function ctx() {
     var sp = dsRows('spots'); if (!sp.length) return null;
@@ -490,8 +501,8 @@
 
   /* ================= Box 2 · favoritos ================= */
   D('favhead', function (el) {
-    var n = ordered().length;
-    el.replaceChildren(h('div', 'favn', plain(n, 0)), h('div', 'l2', n === 1 ? 'spot salvo' : 'spots salvos'));
+    var n = boxList().length, live = S.ftab === 'live';
+    el.replaceChildren(h('div', 'favn', plain(n, 0)), h('div', 'l2', live ? (n === 1 ? 'spot ao vivo' : 'spots ao vivo') : (n === 1 ? 'spot salvo' : 'spots salvos')));
   });
   var PIN = function () {
     return sv('svg', { viewBox: '0 0 24 24', width: 14, height: 14, 'class': 'pin', role: 'img', 'aria-label': 'Spot preferido' },
@@ -507,16 +518,16 @@
     if (s.id === P.home) b.setAttribute('title', 'Spot preferido do seu perfil');
     return b;
   }
-  function spotList(el, q) {
+  function spotList(el, q, src, emptyMsg) {
     if (!dsRows('spots').length) { el.replaceChildren('—'); return; }
     var items = [];
-    ordered().forEach(function (x) {
+    (src || ordered()).forEach(function (x) {
       if (q && (x.s.name + ' ' + x.s.place).toLowerCase().indexOf(q.toLowerCase()) < 0) return;
       items.push(h('li', '', favRow(x, x.s.id === S.spot)));
     });
-    el.replaceChildren.apply(el, items.length ? items : [h('li', 'empty', 'Nenhum spot. Ative um esporte em Preferências.')]);
+    el.replaceChildren.apply(el, items.length ? items : [h('li', 'empty', emptyMsg || 'Nenhum spot. Ative um esporte em Preferências.')]);
   }
-  dash.draw('favlist', function (el) { spotList(el, ''); var on = $('.fav.on', el); if (on) el.scrollTop = Math.max(0, on.offsetTop - (el.clientHeight - on.offsetHeight) / 2); });
+  dash.draw('favlist', function (el) { spotList(el, '', boxList(), S.ftab === 'live' ? 'Nenhum spot com câmera ao vivo. Ative um esporte em Preferências.' : 'Nenhum favorito ainda. Abra o mini mapa e toque em “Incluir nos favoritos”.'); var on = $('.fav.on', el); if (on) el.scrollTop = Math.max(0, on.offsetTop - (el.clientHeight - on.offsetHeight) / 2); });
   dash.draw('spotlist', function (el) { spotList(el, ''); });
   dash.draw('searchlist', function (el) { spotList(el, S.q); });
 
@@ -723,6 +734,9 @@
   var LIST_DRAWS = ['favhead', 'favlist', 'camlist', 'spotlist', 'searchlist'];
   var SPOT_DRAWS = DATA_DRAWS.concat(LIST_DRAWS, ['cam', 'camname']);
   var REDRAW_UNITS = ['wave', 'wind', 'clima', 'chuva', 'periodo', 'direcao', 'mare', 'agua', 'gauge', 'insight', 'hourly', 'days', 'headline', 'kitenote', 'prefval', 'riderv'];
+  function syncFtab() {
+    $$('[data-ftab]').forEach(function (b) { var on = b.getAttribute('data-ftab') === S.ftab; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
   function redraw(names) { names.forEach(function (n) { dash.draw(n); }); }
   function play(names) { ANIM = true; redraw(names); ANIM = false; }
   function setOn(sel, test) {
@@ -842,6 +856,8 @@
     if (sb) { selectSpot(sb.getAttribute('data-spot')); return; }
     var cm = t.closest('[data-cam]');
     if (cm) { stepCam(+cm.getAttribute('data-cam')); return; }
+    var ft = t.closest('[data-ftab]');
+    if (ft) { S.ftab = ft.getAttribute('data-ftab'); syncFtab(); redraw(['favhead', 'favlist']); return; }
     if (t.closest('[data-sound]')) { S.sound = !S.sound; syncSound(); redraw(['cam']); return; }
     var hm = t.closest('[data-hm]');
     if (hm) { S.hm = hm.getAttribute('data-hm'); dash.draw('hourly'); return; }
@@ -947,8 +963,10 @@
       MiniMapa.init({
         root: $('#kw'), opener: mmBtn,
         spots: function () { return dsRows('spots').map(mmSpot); },
-        seed: function () { return dsRows('spots').filter(function (s) { return s.id === P.home; }).map(mmSpot); }
+        seed: function () { return dsRows('spots').filter(function (s) { return s.id === P.home; }).map(mmSpot); },
+        onChange: function () { redraw(['favhead', 'favlist']); }
       });
+      redraw(['favhead', 'favlist']);
     }
   }
 })();

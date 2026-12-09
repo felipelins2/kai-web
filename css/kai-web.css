@@ -382,3 +382,12 @@ a.glass:hover{background:rgba(4,34,41,.75)}
 .pf-row .pf-rt{flex:1 0 auto}
 .pf-row .pf-rv{flex:0 1 auto;min-width:0;max-width:56%}
 .narrow .pop-prefs{max-height:calc(100dvh - 190px)}
+/* Box 2: abas Favoritos / Ao vivo */
+.ftabs{display:flex;align-items:center;gap:2px;min-width:0}
+.ftabs button{border:0;background:none;color:var(--sec);font-family:inherit;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.ftabs button.on{background:var(--sel);color:var(--ink)}
+.ftabs button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.fhd .fact{flex:none}
+/* aparência Sistema: azul (Claro e Escuro seguem o tema do app) */
+.v.sys{--acc:#1D5FC4;--bg:linear-gradient(180deg,#F4F8FF,#E6EFFC);--panel:#E6EFFB;--control:#E6EFFB;--sel:rgba(29,95,196,.14);--bd:rgba(14,40,90,.13);--bar:rgba(246,250,255,.88);--pop:#F8FBFF}
+.v.sys.t-dark{--acc:#8DBBFF;--bg:linear-gradient(180deg,#0A1F3F,#0F3262 55%,#13407A);--panel:rgba(255,255,255,.08);--control:rgba(255,255,255,.14);--sel:rgba(141,187,255,.26);--bd:rgba(255,255,255,.15);--bar:rgba(8,26,56,.64);--pop:#0E2B55}
